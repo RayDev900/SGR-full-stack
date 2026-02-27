@@ -1,13 +1,12 @@
 import jwt from "jsonwebtoken"
 
-const generateToken = (req, res, next) => {
+const generateToken = (id, id_rol ) => {
     const payload = {
-        id : user.id,
-        id_rol: user.rol_id
+        id : id,
+        id_rol: id_rol
     }
-    const token = jwt.sign(payload,  process.env.JWT_SECRET_KEY, {expiresIn: process.env.JWT_EXPIRES})
-    return token
-    next()    
+    const token = jwt.sign(payload,  process.env.JWT_SECRET_KEY, {expiresIn: process.env.JWT_EXPIRES} || "2h")
+    return token   
 }
 
 export default generateToken
