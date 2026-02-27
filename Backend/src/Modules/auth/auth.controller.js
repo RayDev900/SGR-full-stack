@@ -18,7 +18,8 @@ const login = async (req, res) => {
         res.json({ token });
     }
     catch(error){
-
+        console.error(error);
+        res.status(500).json({ message: 'Error logging in' });
     }
 }
 
@@ -35,7 +36,7 @@ const register = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
-        const result = await pool.query('INSERT INTO Users (email, password, role_id) VALUES ($1, $2, $3) RETURNING id', [email, hashedPassword, 1]);
+        const result = await pool.query('INSERT INTO Users (email, password, rol_id) VALUES ($1, $2, $3) RETURNING id', [email, hashedPassword, 1]);
         const userId = result.rows[0].id;
         const token = generateToken(userId);
         res.status(201).json({ token })
