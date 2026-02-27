@@ -4,17 +4,17 @@ import pool from "../../Config/db.js"
 
 const login = async (req, res) => {
     try{
-        const { email, password } = req.body;
-        const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
+        const { user_name, password } = req.body;
+        const result = await pool.query('SELECT * FROM users WHERE user_name = $1', [user_name]);
         const user = result.rows[0];
         if(!user){
-            return res.status(401).json({ message: 'Invalid email or password' });
+            return res.status(401).json({ message: 'Invalid user name or password' });
         }
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if(!isPasswordValid){
-            return res.status(401).json({ message: 'Invalid email or password' });
+            return res.status(401).json({ message: 'Invalid user name or password' });
         }
-        const token = generateToken(user.id);
+        const token = generateToken(user.id, user.rol_id);
         res.json({ token });
     }
     catch(error){
