@@ -13,13 +13,12 @@ const authorize = (permissions) => {
                     mensaje : "no autenticado"
                 })
             }
-        const rolResult = await pool.query('SELECT * FROM roles WHERE id = $1', [user.id]);
+        const rolResult = await pool.query('SELECT * FROM Roles WHERE id = $1', [user.id]);
         const rolID = rolResult.rows[0]?.id_rol;
         if(!rolID){
             return res.status(403).json({mensaje : "rol no encontrado"})
         }
-        const permissionsResult = await pool.query(`
-        SELECT 1 FROM role_permissions rp JOIN permissions p ON rp.permission_id = p.id WHERE rp.role_id = $1 AND p.name = $2`, [rolID, requiredPermissions])
+        const permissionsResult = await pool.query(`SELECT 1 FROM permisos_rol rp JOIN "Permisos" p ON rp.permiso_id = p.id WHERE rp.rol_id = $1 AND p.permiso_name = $2;`, [rolID, requiredPermissions])
         if(permissionsResult.rowCount === 0){
             return res.status(403).json({
                 mensaje : "no autorizado"
