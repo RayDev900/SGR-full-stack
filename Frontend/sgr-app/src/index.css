@@ -1,0 +1,18 @@
+:root{
+    --primary-color: #0F110E;
+    --secondary-color: #151814;
+
+    --primary-button-color: #E5C98B;
+    --secondary-button-color: #5C6A3D;
+
+    --primary-hover-color: #c29b4e;
+    --secondary-hover-color: #4b5a2c;
+
+    --card-color: #1D211C;
+
+    --primary-text-color: #ffffff;
+    --title-size: 30px;
+    --text-size: 16px;
+
+    --font-family: 'Poppins', sans-serif;
+}

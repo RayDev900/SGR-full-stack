@@ -1,0 +1,85 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.navbar{
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100%;
+}
+
+.p-title{
+    color: var(--primary-text-color);
+}
+
+.title-accent{
+    font-size: 38px;
+    font-weight: 600;
+}
+
+.title-text{
+    font-size: 32px;
+    font-weight: 300;
+}
+
+.nav-links{
+    width: 70%;
+    display: flex;
+    align-items: center;
+}
+
+.desktop-menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 10px;
+    width: 100%;
+}
+
+.nav-buttons{
+    margin-left: auto;
+}
+
+.link-list{
+    display: flex;
+    gap:  2rem;
+    list-style: none;
+}
+
+.link-list li a{
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--primary-text-color);
+    text-transform: uppercase;
+    font-weight: 200;
+}
+
+.btn-login{
+    padding: 8px 20px;
+    background-color: var(--secondary-button-color);
+    margin: 5px;
+    border: none;
+    color: #232323;
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+.btn-book{
+    padding: 8px 20px;
+    background-color: var(--primary-button-color);
+    margin: 5px;
+    border: none;
+    color: #232323;
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+.mobile-menu{
+    display: none;
+}
