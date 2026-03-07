@@ -26,9 +26,9 @@ const checkAvailability = async (req, res) => {
 
 const createReservation = async (req, res) => {
     try{
-        const { area_id, nombre_cliente, contacto_cliente, fecha, hora_inicio, hora_fin} =
+        const { area_id, nombre_cliente, contacto_cliente, fecha, hora_inicio, hora_fin, cantidad_personas } =
         req.body;
-        if(!area_id || !nombre_cliente || !contacto_cliente || !fecha || !hora_inicio || !hora_fin){
+        if(!area_id || !nombre_cliente || !contacto_cliente || !fecha || !hora_inicio || !hora_fin || !cantidad_personas){
             return res.status(400).json({ message: 'Missing required data' });
         }
 
@@ -39,7 +39,8 @@ const createReservation = async (req, res) => {
             contacto_cliente,
             fecha,
             hora_inicio,
-            hora_fin
+            hora_fin,
+            cantidad_personas 
         });
         if(!reservation){
             return res.status(400).json({ message: 'Failed to create reservation' });

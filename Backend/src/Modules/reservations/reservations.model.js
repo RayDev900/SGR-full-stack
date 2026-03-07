@@ -14,13 +14,45 @@ const checkAvailability = async (area_id, fecha, hora_inicio, hora_fin) => {
 };
 
 const createReservation = async (data) => {
-    const { user_id, id_area, nombre_cliente, contacto_cliente, fecha, hora_inicio, hora_fin } = data;
-    const query = `INSERT INTO reservations (user_id, area_id, fecha, hora_inicio, hora_fin, cantidad_personas, nombre_cliente, contacto_cliente, status)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'pending')
-    RETURNING *`
-    const { rows } = await pool.query(query, [user_id, id_area, fecha, hora_inicio, hora_fin, data.cantidad_personas, nombre_cliente, contacto_cliente]);
+    const { user_id, area_id, nombre_cliente, contacto_cliente, fecha, hora_inicio, hora_fin, cantidad_personas } = data;
+    const mesa = await findAvailableMesa(area_id, cantidad_personas, fecha, hora_inicio, hora_fin);
+
+    if (!mesa) throw new Error('No hay mesas disponibles para esa cantidad de personas en ese horario');
+
+    const query = `
+        INSERT INTO reservations (user_id, area_id, mesa_id, fecha, hora_inicio, hora_fin, cantidad_personas,   nombre_cliente, contacto_cliente, status)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending')
+        RETURNING *
+    `;
+    const { rows } = await pool.query(query, [
+        user_id, area_id, mesa.id, fecha, hora_inicio, hora_fin, cantidad_personas, nombre_cliente, contacto_cliente
+    ]);
     return rows[0];
-}
+};
+
+const findAvailableMesa = async (area_id, cantidad_personas, fecha, hora_inicio, hora_fin) => {
+    const query = `
+    SELECT m.id FROM mesas m
+    WHERE m.area_id = $1
+        AND m.mesa_capacidad >= $2
+        AND m.disponible = true
+        AND m.activo = true
+        AND NOT EXISTS (
+            SELECT 1 FROM reservations r
+            WHERE r.mesa_id = m.id
+                AND r.fecha = $3
+                AND r.hora_inicio < $5
+                AND r.hora_fin > $4
+                AND r.status != 'cancelled'
+        )
+    ORDER BY m.mesa_capacidad ASC
+    LIMIT 1
+    `;
+    const { rows } = await pool.query(query, [area_id, cantidad_personas, fecha, hora_inicio, hora_fin]);
+    console.log('Buscando mesa con:', { area_id, cantidad_personas, fecha, hora_inicio, hora_fin });
+    console.log('Mesas encontradas:', rows);
+    return rows[0];
+};
 
 //obtener horarios ocupados por area y fecha
 const getOccupiedSlots = async (area_id, fecha) => {
@@ -60,6 +92,7 @@ const cancelReservation = async (reservation_id) => {
 export default {
     checkAvailability,
     createReservation,
+    findAvailableMesa,
     getOccupiedSlots,
     getAllReservations,
     getReservationsByUser,
