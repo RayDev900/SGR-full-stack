@@ -1,0 +1,102 @@
+.portfolio-footer {
+    background-color: var(--primary-color);
+    padding: 50px 20px 0 20px;
+    font-family: var(--font-family);
+    border-top: 4px solid rgba(231, 177, 59, 0.1);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 40px;
+}
+
+.brand-logo {
+    margin-bottom: 20px;
+}
+
+.brand-logo .by {
+    color: var(--primary-text-color);
+    opacity: 0.6;
+    font-weight: 300;
+}
+
+.brand-logo .name {
+    color: var(--primary-text-color);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.made-with {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--primary-text-color);
+    font-size: 14px;
+}
+
+.tech-icons-wrapper {
+    display: flex;
+    gap: 15px;
+    font-size: 22px;
+}
+
+.tech-icon {
+    transition: transform 0.3s ease;
+    cursor: help;
+}
+
+.tech-icon:hover {
+    transform: scale(1.2);
+}
+
+.react { color: #61DAFB; }
+.express { color: #ffffff; }
+.postgres { color: #336791; }
+
+.social-grid {
+    display: flex;
+    gap: 25px;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.social-item {
+    color: var(--primary-button-color);
+    font-size: 24px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-item:hover {
+    color: var(--primary-text-color);
+    transform: translateY(-5px);
+}
+
+.copy-text {
+    color: var(--primary-text-color);
+    opacity: 0.4;
+    font-size: 12px;
+    text-align: right;
+}
+
+.footer-gradient-bar {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--primary-button-color), transparent);
+    opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 40px;
+    }
+    .social-grid { justify-content: center; }
+    .copy-text { text-align: center; }
+}

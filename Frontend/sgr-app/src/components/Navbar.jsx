@@ -14,7 +14,7 @@ function Navbar() {
                         <li><a href="/">Home</a></li>
                         <li><a href="/menu">Menu</a></li>
                         <li><a href="/services">Services</a></li>
-                        <li><a href="/about">About</a></li>
+                        <li><a href="/about">About us</a></li>
                         <li><a href="/contact">Contact</a></li>
                     </ul>
                 <div className='nav-buttons'>
@@ -25,7 +25,8 @@ function Navbar() {
                 <div className="mobile-menu">
                     {isMenuOpen ? <RxCross1 size={24} onClick={() => {setIsMenuOpen(!isMenuOpen)}}/> : <RxHamburgerMenu size={24} onClick={() => {setIsMenuOpen(!isMenuOpen)}}/>}
                     {isMenuOpen && (
-                        <div>
+                        <div className='mobile-dropdown'>
+                            <RxCross1 size={24} onClick={() => {setIsMenuOpen(!isMenuOpen)}} className='close-icon'/>
                             <ul>
                                 <li><a href="/">Home</a></li>
                                 <li><a href="/menu">Menu</a></li>
