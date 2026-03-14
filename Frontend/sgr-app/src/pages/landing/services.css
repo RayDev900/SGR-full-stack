@@ -1,0 +1,97 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+}
+
+.services-section{
+    background-color: var(--primary-color);
+    padding: 80px 50px;
+}
+
+.services-content{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+}
+
+.services-images{
+    position: relative;
+}
+
+.img-main{
+    position: relative;
+    width: 300px;
+    height: 450px;
+    border: 2px solid #ffffff;
+    border-radius: 70px;
+}
+
+.img-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 70px;
+}
+
+
+.small-img {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.small-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.small-img-top {
+    top: -30px;
+    right: -30px;
+}
+
+.small-img-bottom {
+    bottom: -20px;
+    left: -20px;
+}
+
+.card-services-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.card-services{
+    background-color: var(--card-color);
+    color: var(--primary-color);
+    padding: 20px;
+    border-radius: 20px;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.card-services-header{
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title{
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.card-services:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

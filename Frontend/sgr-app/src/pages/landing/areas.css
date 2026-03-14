@@ -1,0 +1,76 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.section-areas {
+    padding: 60px 20px;
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.area-header h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+/* Contenedor principal del slider */
+.area-slider {
+    position: relative; /* Necesario para ubicar las flechas */
+    display: flex;
+    align-items: center;
+    max-width: 1250px; /* Un poco más ancho que el total de las 3 cards */
+    margin: 0 auto;
+    padding: 0 60px; /* CREA EL ESPACIO PARA LAS FLECHAS */
+}
+
+/* Contenedor de las tarjetas */
+.area-cards {
+    display: flex;
+    gap: 25px; /* Espaciado entre cards */
+    overflow-x: hidden; /* Oculta lo que sobra */
+    scroll-behavior: smooth;
+    width: 100%;
+    padding: 20px 0;
+}
+
+/* Cálculo para que siempre se vean 3 exactamente */
+.area-cards > div { 
+    flex: 0 0 calc((100% / 3) - (50px / 3)); /* Ajustado al gap de 25px */
+}
+
+/* Estilo de las flechas (Botones) */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 20;
+    transition: all 0.3s ease;
+}
+
+/* SEPARACIÓN DE LAS FLECHAS */
+.arrow.left {
+    left: 0; /* Se pega al borde izquierdo del padding de .area-slider */
+}
+
+.arrow.right {
+    right: 0; /* Se pega al borde derecho */
+}
+
+/* Efecto hover opcional */
+.arrow:hover {
+    background: #f0f0f0;
+    transform: translateY(-50%) scale(1.1);
+}
