@@ -1,9 +1,14 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { RxHamburgerMenu, RxCross1} from 'react-icons/rx'
+import { FaUserCircle } from 'react-icons/fa'
+import { isAdmin } from '../utils/auth'
 import './navbar.css'
 
 function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const navigate = useNavigate()
+    const token = localStorage.getItem('token')
 
     return(
         <nav className="navbar">
@@ -16,9 +21,20 @@ function Navbar() {
                         <li><a href="/services">Services</a></li>
                         <li><a href="/about">About us</a></li>
                         <li><a href="/contact">Contact</a></li>
+                        {isAdmin() && (
+                            <button className="btn-admin" onClick={() => navigate('/admin')}>Admin</button>
+                    )}
                     </ul>
                 <div className='nav-buttons'>
-                    <button className="btn-login">Login</button>
+                    {token ? (
+                        <FaUserCircle 
+                            size={32} 
+                            className="profile-icon" 
+                            onClick={() => navigate('/profile')}
+                        />
+                    ) : (
+                        <button className="btn-login" onClick={() => navigate('/auth')}>Login</button>
+                    )}
                     <button className="btn-book">Book a Table</button>
                 </div>
             </div>
@@ -33,8 +49,16 @@ function Navbar() {
                                 <li><a href="/about">About</a></li>
                                 <li><a href="/contact">Contact</a></li>
                             </ul>
-                                <button className="btn-login">Login</button>
-                                <button className="btn-book">Book a Table</button>
+                            {token ? (
+                                <FaUserCircle 
+                                    size={32} 
+                                    className="profile-icon" 
+                                    onClick={() => navigate('/profile')}
+                                />
+                            ) : (
+                                <button className="btn-login" onClick={() => navigate('/auth')}>Login</button>
+                            )}
+                            <button className="btn-book">Book a Table</button>
                         </div>
                     )}
                 </div>

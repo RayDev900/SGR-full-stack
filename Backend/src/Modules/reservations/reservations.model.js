@@ -1,15 +1,16 @@
 import pool from '../../Config/db.js'
 
-const checkAvailability = async (area_id, fecha, hora_inicio, hora_fin) => {
+const checkAvailability = async (area_id, fecha, cantidad_personas ,hora_inicio, hora_fin) => {
     const query = `
     SELECT * FROM reservations
     WHERE area_id = $1
         AND fecha = $2
+        AND cantidad_personas = $3
         AND hora_inicio < $4
-        AND hora_fin > $3
+        AND hora_fin > $5
         AND status != 'cancelled'
     `;
-    const { rows } = await pool.query(query, [area_id, fecha, hora_inicio, hora_fin]);
+    const { rows } = await pool.query(query, [area_id, fecha, cantidad_personas, hora_inicio, hora_fin]);
     return rows.length === 0;
 };
 
@@ -17,7 +18,7 @@ const createReservation = async (data) => {
     const { user_id, area_id, nombre_cliente, contacto_cliente, fecha, hora_inicio, hora_fin, cantidad_personas } = data;
     const mesa = await findAvailableMesa(area_id, cantidad_personas, fecha, hora_inicio, hora_fin);
 
-    if (!mesa) throw new Error('No hay mesas disponibles para esa cantidad de personas en ese horario');
+    if (!mesa) throw new Error('No available mesas for the selected criteria');
 
     const query = `
         INSERT INTO reservations (user_id, area_id, mesa_id, fecha, hora_inicio, hora_fin, cantidad_personas,   nombre_cliente, contacto_cliente, status)
@@ -62,19 +63,65 @@ const getOccupiedSlots = async (area_id, fecha) => {
     return rows;
 }
 
-const getAllReservations = async () =>{
-    const query = `SELECT r.*, u.nombre AS usuario_nombre, u.email, a.nombre AS area_nombre
-    FROM reservations r
-    JOIN users u ON r.user_id = u.id
-    JOIN areas a ON r.area_id = a.id
-    ORDER BY r.fecha DESC, r.hora_inicio ASC`
+const getAvailableSlots = async (area_id, fecha) => {
+    const query = `
+        SELECT r.hora_inicio, r.hora_fin, 
+                SUM(r.cantidad_personas) as personas_ocupadas,
+                a.capacidad
+        FROM reservations r
+        JOIN areas a ON a.id = r.area_id
+        WHERE r.area_id = $1 
+        AND r.fecha = $2 
+        AND r.status != 'cancelled'
+        GROUP BY r.hora_inicio, r.hora_fin, a.capacidad
+    `;
+    const { rows: occupied } = await pool.query(query, [area_id, fecha]);
+    const allSlots = [];
+    for (let hour = 0; hour < 23; hour++) {
+        const start = `${String(hour).padStart(2, '0')}:00`;
+        const end = `${String(hour + 1).padStart(2, '0')}:00`;
+        allSlots.push({ hora_inicio: start, hora_fin: end });
+    }
+    const slots = allSlots.map(slot => {
+        const match = occupied.find(occ => 
+            occ.hora_inicio <= slot.hora_inicio && 
+            occ.hora_fin >= slot.hora_fin
+        );
 
-    const {rows} = await pool.query(query)
+        return {
+            hora_inicio: slot.hora_inicio,
+            hora_fin: slot.hora_fin,
+            disponible: !match || match.personas_ocupadas < match.capacidad
+        };
+    });
+
+    return slots;
+}
+
+const getMyReservations = async (user_id) => {
+    const query = `SELECT r.*, a.area_name
+    FROM reservations r
+    JOIN areas a ON r.area_id = a.id
+    WHERE r.user_id = $1
+    ORDER BY r.fecha DESC, r.hora_inicio ASC`
+    const { rows } = await pool.query(query, [user_id]);
+    return rows;
+}
+
+const getAllReservations = async () => {
+    const query = `
+        SELECT r.*, u.user_name, u.email, a.area_name
+        FROM reservations r
+        JOIN users u ON r.user_id = u.id
+        JOIN areas a ON r.area_id = a.id
+        ORDER BY r.fecha DESC, r.hora_inicio ASC
+    `
+    const { rows } = await pool.query(query)
     return rows
 }
 
 const getReservationsByUser = async (user_id) => {
-    const query = `SELECT r.*, a.nombre AS area_nombre
+    const query = `SELECT r.*, a.area_name
     FROM reservations r
     JOIN areas a ON r.area_id = a.id
     WHERE r.user_id = $1
@@ -89,12 +136,28 @@ const cancelReservation = async (reservation_id) => {
     return rows[0];
 }
 
+const getAllAreas = async () => {
+    const query = `SELECT * FROM areas WHERE activa = true`
+    const { rows } = await pool.query(query);
+    return rows;
+}
+
+const getReservationById = async (id) => {
+    const query = `SELECT * FROM reservations WHERE id = $1`
+    const { rows } = await pool.query(query, [id])
+    return rows[0]
+}
+
 export default {
     checkAvailability,
     createReservation,
     findAvailableMesa,
     getOccupiedSlots,
+    getAvailableSlots,
+    getMyReservations,
     getAllReservations,
     getReservationsByUser,
-    cancelReservation
+    getReservationById,
+    cancelReservation,
+    getAllAreas,
 }

@@ -1,7 +1,7 @@
 import { PiWineBold } from 'react-icons/pi' 
 import { GiCook } from 'react-icons/gi'         
 import { MdTableRestaurant } from 'react-icons/md'  
-import { GiCupcake } from 'react-icons/gi'  // Dessert Ceremony
+import { GiCupcake } from 'react-icons/gi' 
 import mainFood from '../../assets/main-food.jpg'
 import pasta from '../../assets/pasta.png'
 import wine from '../../assets/wine.jpg' 

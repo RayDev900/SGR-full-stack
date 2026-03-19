@@ -1,0 +1,15 @@
+const decodeToken = (token) => {
+    try {
+        const base64 = token.split('.')[1]
+        return JSON.parse(atob(base64))
+    } catch {
+        return null
+    }
+}
+
+export const isAdmin = () => {
+    const token = localStorage.getItem('token')
+    if (!token) return false
+    const decoded = decodeToken(token)
+    return decoded?.id_rol === 1
+}

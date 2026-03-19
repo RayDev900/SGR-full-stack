@@ -104,6 +104,32 @@
     font-weight: 600;
 }
 
+.profile-icon {
+    color: var(--primary-button-color);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-admin {
+    background-color: var(--secondary-button-color);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-family);
+    transition: 0.3s;
+}
+
+.btn-admin:hover {
+    background-color: var(--secondary-hover-color);
+}
+
+.profile-icon:hover {
+    color: var(--primary-hover-color);
+    transform: scale(1.1);
+}
+
 .btn-book:hover {
     background-color: var(--primary-hover-color);
 }
