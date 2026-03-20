@@ -31,8 +31,19 @@ const getAreasDemand = async (req, res) => {
     }
 }
 
+const getCancellationRate = async (req, res) => {
+    try {
+        const data = await statsModel.getCancellationRate()
+        res.status(200).json({ data })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Error fetching cancellation rate' })
+    }
+}
+
 export default {
     getDashboardStats,
     getReservationsByDay,
-    getAreasDemand
+    getAreasDemand,
+    getCancellationRate
 }

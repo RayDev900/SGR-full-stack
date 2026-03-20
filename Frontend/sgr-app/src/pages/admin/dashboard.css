@@ -1,3 +1,14 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    min-height: 100vh;
+    background-color: #0F110E;
+}
+
 .dashboard-screen {
     display: flex;
     min-height: 100vh;
@@ -220,4 +231,40 @@
     border-radius: 15px;
     padding: 25px;
     border: 1px solid #2a2a2a;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.rate-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.rate-icon {
+    font-size: 48px;
+}
+
+.rate-value {
+    color: var(--primary-button-color);
+    font-size: 52px;
+    font-weight: 700;
+}
+
+.rate-label {
+    color: var(--primary-text-color);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.rate-detail {
+    color: #888;
+    font-size: 13px;
 }

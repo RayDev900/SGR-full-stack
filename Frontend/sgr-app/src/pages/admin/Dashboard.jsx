@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts'
-import { getDashboardStats, getReservationsByDay, getAreasDemand, getAllReservations } from '../../api/reservationsApi'
+import { getDashboardStats, getReservationsByDay, getAreasDemand, getAllReservations, getCancellationRate } from '../../api/reservationsApi'
 import './dashboard.css'
 
 const COLORS = ['#E5C98B', '#5C6A3D', '#c29b4e', '#4b5a2c', '#a07838']
@@ -9,6 +9,7 @@ const COLORS = ['#E5C98B', '#5C6A3D', '#c29b4e', '#4b5a2c', '#a07838']
 const Dashboard = () => {
     const navigate = useNavigate()
     const [stats, setStats] = useState({ reservas_hoy: 0, reservas_mes: 0, reservas_pendientes: 0, reservas_canceladas: 0 })
+    const [cancellationRate, setCancellationRate] = useState({ total: 0, cancelled: 0, rate: 0 })
     const [byDay, setByDay] = useState([])
     const [areasDemand, setAreasDemand] = useState([])
     const [recentReservations, setRecentReservations] = useState([])
@@ -18,19 +19,23 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchAll = async () => {
             try {
-                const [statsRes, byDayRes, areasRes, recentRes] = await Promise.all([
+                const [statsRes, byDayRes, areasRes, recentRes, rateRes] = await Promise.all([
                     getDashboardStats(),
                     getReservationsByDay(filter),
                     getAreasDemand(),
-                    getAllReservations()
+                    getAllReservations(),
+                    getCancellationRate()
                 ])
 
                 const statsData = await statsRes.json()
                 const byDayData = await byDayRes.json()
                 const areasData = await areasRes.json()
                 const recentData = await recentRes.json()
+                const rateData = await rateRes.json()
+
 
                 setStats(statsData.stats)
+                setCancellationRate(rateData.data)
                 setByDay(byDayData.data.map(d => ({
                     fecha: new Date(d.fecha).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
                     total: parseInt(d.total)
@@ -69,8 +74,6 @@ const Dashboard = () => {
 
     return (
         <div className="dashboard-screen">
-
-            {/* SIDEBAR */}
             <aside className="dashboard-sidebar">
                 <h2 className="sidebar-title"><span className="accent">B</span>risto</h2>
                 <nav className="sidebar-nav">
@@ -81,8 +84,6 @@ const Dashboard = () => {
                 </nav>
                 <button className="sidebar-logout" onClick={handleLogout}>Logout</button>
             </aside>
-
-            {/* MAIN */}
             <main className="dashboard-main">
                 <div className="dashboard-header">
                     <h1 className="dashboard-title">Dashboard</h1>
@@ -93,7 +94,6 @@ const Dashboard = () => {
 
                 {loading ? <p className="loading">Loading...</p> : (
                     <>
-                        {/* MÉTRICAS */}
                         <div className="stats-grid">
                             {statCards.map((card, i) => (
                                 <div key={i} className={`stat-card ${card.color}`}>
@@ -105,11 +105,7 @@ const Dashboard = () => {
                                 </div>
                             ))}
                         </div>
-
-                        {/* GRÁFICOS */}
                         <div className="charts-grid">
-
-                            {/* BARRAS */}
                             <div className="chart-card">
                                 <div className="chart-header">
                                     <h3 className="chart-title">Reservations</h3>
@@ -131,8 +127,6 @@ const Dashboard = () => {
                                     </BarChart>
                                 </ResponsiveContainer>
                             </div>
-
-                            {/* PIE */}
                             <div className="chart-card">
                                 <div className="chart-header">
                                     <h3 className="chart-title">Top Areas</h3>
@@ -154,33 +148,41 @@ const Dashboard = () => {
                             </div>
 
                         </div>
+                        <div className="bottom-grid">
+    <div className="recent-card">
+        <h3 className="chart-title">Recent Reservations</h3>
+        <table className="reservations-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Client</th>
+                    <th>Area</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {recentReservations.map(r => (
+                    <tr key={r.id}>
+                        <td>{r.id}</td>
+                        <td>{r.nombre_cliente}</td>
+                        <td>{r.area_name}</td>
+                        <td>{new Date(r.fecha).toLocaleDateString('en-US', { timeZone: 'UTC' })}</td>
+                        <td><span className={`res-status ${getStatusColor(r.status)}`}>{r.status}</span></td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
 
-                        {/* RECIENTES */}
-                        <div className="recent-card">
-                            <h3 className="chart-title">Recent Reservations</h3>
-                            <table className="reservations-table">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Client</th>
-                                        <th>Area</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {recentReservations.map(r => (
-                                        <tr key={r.id}>
-                                            <td>{r.id}</td>
-                                            <td>{r.nombre_cliente}</td>
-                                            <td>{r.area_name}</td>
-                                            <td>{new Date(r.fecha).toLocaleDateString('en-US', { timeZone: 'UTC' })}</td>
-                                            <td><span className={`res-status ${getStatusColor(r.status)}`}>{r.status}</span></td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+    {/* CANCELLATION RATE */}
+    <div className="chart-card rate-card">
+        <span className="rate-icon">📉</span>
+        <span className="rate-value">{cancellationRate.rate || 0}%</span>
+        <span className="rate-label">Cancellation Rate</span>
+        <span className="rate-detail">{cancellationRate.cancelled} of {cancellationRate.total} this month</span>
+    </div>
+</div>
                     </>
                 )}
             </main>

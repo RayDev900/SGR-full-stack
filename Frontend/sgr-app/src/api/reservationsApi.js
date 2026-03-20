@@ -59,3 +59,8 @@ export const getAreasDemand = () =>
     fetch(`http://localhost:4000/stats/areas-demand`, {
         headers: { 'Authorization': `Bearer ${getToken()}` }
     })
+
+export const getCancellationRate = () =>
+    fetch(`http://localhost:4000/stats/cancellation-rate`, {
+        headers: { 'Authorization': `Bearer ${getToken()}` }
+    })

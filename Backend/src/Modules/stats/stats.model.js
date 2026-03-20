@@ -42,8 +42,26 @@ const getAreasDemand = async () => {
     const { rows } = await pool.query(query)
     return rows
 }
+
+const getCancellationRate = async () => {
+    const query = `
+        SELECT 
+            COUNT(*) AS total,
+            COUNT(*) FILTER (WHERE status = 'cancelled') AS cancelled,
+            ROUND(
+                COUNT(*) FILTER (WHERE status = 'cancelled') * 100.0 / NULLIF(COUNT(*), 0), 1
+            ) AS rate
+        FROM reservations
+        WHERE DATE_TRUNC('month', fecha) = DATE_TRUNC('month', CURRENT_DATE)
+    `
+    const { rows } = await pool.query(query)
+    return rows[0]
+}
+
+
 export default {
     getDashboardStats,
     getReservationsByDay,
-    getAreasDemand
+    getAreasDemand,
+    getCancellationRate
 }
