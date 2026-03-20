@@ -5,6 +5,7 @@ import Reservation from './pages/user/Reservation'
 import Profile from './pages/user/Profile'
 import Dashboard from './pages/admin/Dashboard'
 import AdminReservations from './pages/admin/Reservations'
+import Areas from './pages/admin/Areas'
 import './index.css'
 
 function App() {
@@ -18,7 +19,7 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/admin" element={<Dashboard />} />
         <Route path="/admin/reservations" element={<AdminReservations />} />
-        <Route path="/admin/areas" element={<Dashboard />} />
+        <Route path="/admin/areas" element={<Areas />} />
         <Route path="/admin/users" element={<Dashboard />} />
       </Routes>
     </>
