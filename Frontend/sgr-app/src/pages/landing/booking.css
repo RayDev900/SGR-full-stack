@@ -126,10 +126,20 @@
     transform: translateY(-2px);
 }
 
+select {
+    color: white !important; 
+    background-color: #1a1a1a; 
+}
+
 select option {
-    background-color: var(--secondary-color);
-    color: #fff;
+    background-color: #1a1a1a;
+    color: white;
     padding: 10px;
+}
+
+.display-text, .custom-placeholder span {
+    color: #E5C98B;
+    font-weight: 600;
 }
 
 @media (max-width: 600px) {

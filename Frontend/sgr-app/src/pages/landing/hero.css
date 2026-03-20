@@ -162,7 +162,6 @@
     }
 }
 
-/* ── Mobile portrait (≤ 480px) ── */
 @media (max-width: 480px) {
     .hero-section {
         padding: 80px 16px 50px;

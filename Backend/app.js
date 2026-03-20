@@ -1,16 +1,31 @@
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'
-import dotenv from "dotenv"
-dotenv.config()
 import express from  "express"
 import router from "./src/Modules/auth/auth.routes.js"
 import reservationsRouter from "./src/Modules/reservations/reservations.routes.js"
-import routerAreas from "./src/Modules/areas/areas.routes.js" 
+import statsRouter from "./src/Modules/stats/stats.routes.js"
+import cors from "cors"
+
 const app = express()
 
+const allowedOrigins = ['http://localhost:5173'];
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Bloqueado por CORS: Origen no permitido'));
+        }
+    },
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true
+};
+
+app.use(cors(corsOptions))
 app.use(express.json())
 app.use("/auth", router)
 app.use("/reservations", reservationsRouter)
-app.use("/areas", routerAreas)
+app.use("/stats", statsRouter)
 
 app.listen(4000, ()=>{
     console.log(`Servidor corriendo en el puerto http://localhost:${4000}`)

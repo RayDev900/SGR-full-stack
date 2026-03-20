@@ -19,13 +19,12 @@ const areas = [
 ]
 
 function Areas() {
-    // 2. Referencia al contenedor de las tarjetas
     const sliderRef = useRef(null);
 
     const scroll = (direction) => {
         if (sliderRef.current) {
             const { current } = sliderRef;
-            const scrollAmount = 350; // Cuántos píxeles mover por clic
+            const scrollAmount = 350; 
             
             if (direction === 'left') {
                 current.scrollLeft -= scrollAmount;
@@ -41,7 +40,6 @@ function Areas() {
                 <h2>Our Areas</h2>
             </div>
             <div className="area-slider">
-                {/* 3. Agregamos onClick y cambiamos a button */}
                 <button className="arrow left" onClick={() => scroll('left')}>
                     <MdArrowBackIos size={30} />
                 </button>

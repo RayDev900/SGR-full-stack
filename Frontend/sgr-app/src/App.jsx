@@ -1,23 +1,26 @@
-import Navbar from './components/Navbar'
-import Hero from './pages/landing/Hero'
-import Services from './pages/landing/Services'
-import Areas from './pages/landing/Areas'
-import Testimonials from './pages/landing/Testimonials'
-import Booking from './pages/landing/Booking'
-import Footer from './pages/landing/Footer'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Landing from './pages/landing/Landing'
+import Auth from './pages/auth/Auth'
+import Reservation from './pages/user/Reservation'
+import Profile from './pages/user/Profile'
+import Dashboard from './pages/admin/Dashboard'
+import AdminReservations from './pages/admin/Reservations'
 import './index.css'
 
 function App() {
 
   return (
     <>
-      <Navbar />
-      <Hero/>
-      <Services/>
-      <Areas/>
-      <Booking/>
-      <Testimonials/>
-      <Footer/>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/auth" element={<Auth />} />
+        <Route path="/reservation" element={<Reservation />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/admin" element={<Dashboard />} />
+        <Route path="/admin/reservations" element={<AdminReservations />} />
+        <Route path="/admin/areas" element={<Dashboard />} />
+        <Route path="/admin/users" element={<Dashboard />} />
+      </Routes>
     </>
 
   )
