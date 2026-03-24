@@ -88,7 +88,6 @@ html, body, #root {
     color: white;
 }
 
-/* MAIN */
 .dashboard-main {
     flex: 1;
     margin-left: 240px;
@@ -164,7 +163,7 @@ html, body, #root {
     font-size: 13px;
 }
 
-/* COLORES POR CARD */
+
 .card-today    { border-left: 3px solid #4caf50; }
 .card-month    { border-left: 3px solid var(--primary-button-color); }
 .card-pending  { border-left: 3px solid #ff9800; }

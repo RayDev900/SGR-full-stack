@@ -10,7 +10,7 @@ import './services.css'
 
 function Services() {
     return (
-        <section className="services-section">
+        <section className="services-section" id='services'>
             <h2 className='section-title'>Our Services</h2>
             <div className="services-content">
                 <div className='services-images'>

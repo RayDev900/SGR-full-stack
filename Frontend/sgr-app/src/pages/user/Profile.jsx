@@ -57,35 +57,29 @@ useEffect(() => {
     return (
         <div className="profile-screen">
             <div className="profile-container">
-
-                {/* HEADER */}
                 <div className="profile-header">
                     <div className="profile-info">
                         <div className="profile-avatar">👤</div>
                         <div>
-                            <h2 className="profile-name">Mi Perfil</h2>
-                            <p className="profile-email">Mis reservaciones</p>
+                            <h2 className="profile-name">My Profile</h2>
+                            <p className="profile-email">My reservations</p>
                         </div>
                     </div>
                     <button className="btn-logout" onClick={() => {
                         localStorage.removeItem('token')
                         navigate('/')
                     }}>
-                        Cerrar sesión
+                        Logout
                     </button>
                 </div>
-
-                {/* FILTROS */}
                 <div className="profile-filters">
-                    <button className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>Todas</button>
-                    <button className={`filter-btn ${filter === 'active' ? 'active' : ''}`} onClick={() => setFilter('active')}>Activas</button>
-                    <button className={`filter-btn ${filter === 'history' ? 'active' : ''}`} onClick={() => setFilter('history')}>Historial</button>
+                    <button className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>All</button>
+                    <button className={`filter-btn ${filter === 'active' ? 'active' : ''}`} onClick={() => setFilter('active')}>Active</button>
+                    <button className={`filter-btn ${filter === 'history' ? 'active' : ''}`} onClick={() => setFilter('history')}>History</button>
                 </div>
-
-                {/* RESERVAS */}
                 <div className="profile-reservations">
                     {filtered.length === 0 ? (
-                        <p className="no-reservations">No tienes reservas aún</p>
+                        <p className="no-reservations">You don't have reservations yet</p>
                     ) : (
                         filtered.map(r => (
                             <div key={r.id} className="reservation-card">
@@ -98,7 +92,7 @@ useEffect(() => {
                                 <div className="reservation-card-info">
                                     <p className="res-area">📍 Area #{r.area_id}</p>
                                     <p className="res-time">🕐 {r.hora_inicio} → {r.hora_fin}</p>
-                                    <p className="res-people">👥 {r.cantidad_personas} personas</p>
+                                    <p className="res-people">👥 {r.cantidad_personas} people</p>
                                     <p className="res-name">👤 {r.nombre_cliente}</p>
                                 </div>
                                 <div className="reservation-card-right">
@@ -107,7 +101,7 @@ useEffect(() => {
                                     </span>
                                     {r.status !== 'cancelled' && (
                                         <button className="btn-cancel" onClick={() => handleCancel(r.id)}>
-                                            Cancelar
+                                            Cancel
                                         </button>
                                     )}
                                 </div>

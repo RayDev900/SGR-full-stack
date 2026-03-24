@@ -13,6 +13,7 @@
     padding: 20px 50px;
     width: 100%;
     z-index: 20; 
+    background: rgba(0, 0, 0, 0.8);
 }
 
 .p-title {
@@ -60,7 +61,7 @@
     text-transform: uppercase;
     font-weight: 200;
     position: relative;
-    display: inline-block; /* ← esto es clave */
+    display: inline-block; 
 }
 
 .link-list li a::after {

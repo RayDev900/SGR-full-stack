@@ -147,6 +147,21 @@ const getAllAreas = async (req, res) => {
     }
 }
 
+const updateReservationStatus = async (req, res) => {
+    try {
+        const { status } = req.body
+        if (!['pending', 'confirmed', 'cancelled'].includes(status)) {
+            return res.status(400).json({ message: 'Invalid status' })
+        }
+        const reservation = await reservationsModel.updateReservationStatus(req.params.id, status)
+        if (!reservation) return res.status(404).json({ message: 'Reservation not found' })
+        res.status(200).json({ message: 'Status updated', reservation })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ message: 'Error updating status' })
+    }
+}
+
 export default {
     checkAvailability,
     createReservation,
@@ -157,4 +172,5 @@ export default {
     getReservationById,
     cancelReservation,
     getAllAreas,
+    updateReservationStatus
 }

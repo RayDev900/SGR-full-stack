@@ -16,29 +16,27 @@
     border-radius: 10px;
 }
 
-/* ESTILOS PARA TUS CLASES 'btn' */
 .btn {
-    width: 100%; /* Para que midan lo mismo */
+    width: 100%; 
     padding: 12px;
-    border-radius: 50px; /* Estilo redondeado de tu foto */
+    border-radius: 50px; 
     cursor: pointer;
     font-size: 14px;
     border: none;
-    display: block; /* Fuerza a que cada uno ocupe su propia fila */
+    display: block; 
 }
 
 .btn-outline {
-    background-color: #2a2d2a; /* Fondo oscuro */
+    background-color: #2a2d2a; 
     color: white;
     margin-bottom: 10px;
 }
 
 .btn-primary {
-    background-color: var(--primary-button-color); /* Un tono ligeramente distinto */
+    background-color: var(--primary-button-color); 
     color: #232323;
 }
 
-/* Si quieres que se separen aún más del texto */
 .area-description {
     margin-bottom: 10px;
     color: #aaa;

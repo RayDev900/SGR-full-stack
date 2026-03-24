@@ -1,0 +1,46 @@
+.employee-screen {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--primary-color);
+    font-family: var(--font-family);
+}
+
+.employee-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-confirm-small {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid #4caf50;
+    background: none;
+    color: #4caf50;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-family);
+    transition: 0.3s;
+}
+
+.btn-confirm-small:hover {
+    background-color: #4caf50;
+    color: white;
+}
+
+.btn-cancel-small {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid #ff6b6b;
+    background: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-family);
+    transition: 0.3s;
+}
+
+.btn-cancel-small:hover {
+    background-color: #ff6b6b;
+    color: white;
+}

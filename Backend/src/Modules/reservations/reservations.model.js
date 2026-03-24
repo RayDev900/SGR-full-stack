@@ -148,6 +148,12 @@ const getReservationById = async (id) => {
     return rows[0]
 }
 
+const updateReservationStatus = async (id, status) => {
+    const query = `UPDATE reservations SET status = $2 WHERE id = $1 RETURNING *`
+    const { rows } = await pool.query(query, [id, status])
+    return rows[0]
+}
+
 export default {
     checkAvailability,
     createReservation,
@@ -160,4 +166,5 @@ export default {
     getReservationById,
     cancelReservation,
     getAllAreas,
+    updateReservationStatus
 }

@@ -134,8 +134,6 @@ const Areas = () => {
 
     return (
         <div className="dashboard-screen">
-
-            {/* SIDEBAR */}
             <aside className="dashboard-sidebar">
                 <h2 className="sidebar-title"><span className="accent">B</span>risto</h2>
                 <nav className="sidebar-nav">
@@ -146,8 +144,6 @@ const Areas = () => {
                 </nav>
                 <button className="sidebar-logout" onClick={() => { localStorage.removeItem('token'); navigate('/') }}>Logout</button>
             </aside>
-
-            {/* MAIN */}
             <main className="dashboard-main">
                 <div className="dashboard-header">
                     <h1 className="dashboard-title">Areas</h1>
@@ -179,8 +175,6 @@ const Areas = () => {
                     </div>
                 )}
             </main>
-
-            {/* TABLES MODAL */}
             {showTablesPanel && selectedArea && (
                 <div className="modal-overlay">
                     <div className="modal modal-large">
@@ -218,8 +212,6 @@ const Areas = () => {
                     </div>
                 </div>
             )}
-
-            {/* AREA MODAL */}
             {showModal && (
                 <div className="modal-overlay">
                     <div className="modal">
@@ -240,7 +232,6 @@ const Areas = () => {
                 </div>
             )}
 
-            {/* TABLE MODAL */}
             {showTableModal && (
                 <div className="modal-overlay">
                     <div className="modal">

@@ -13,6 +13,7 @@ reservationsRouter.get('/available-slots', authMiddleware, reservationsControlle
 reservationsRouter.get('/my-reservations', authMiddleware, reservationsControllers.getMyReservations);
 reservationsRouter.get('/:id', authMiddleware, reservationsControllers.getReservationById);
 reservationsRouter.delete('/:id/cancel', authMiddleware, reservationsControllers.cancelReservation);
+reservationsRouter.patch('/:id/status', authMiddleware, reservationsControllers.updateReservationStatus)
 reservationsRouter.get('/', authMiddleware, reservationsControllers.getAllReservations);
 
 

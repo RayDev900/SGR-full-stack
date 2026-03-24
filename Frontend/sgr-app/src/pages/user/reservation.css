@@ -69,7 +69,7 @@
     border-radius: 50%;
 }
 
-/* HORARIO */
+
 .calendar-time {
     display: flex;
     justify-content: center;
@@ -103,7 +103,7 @@
     font-size: 20px;
 }
 
-/* RESUMEN */
+
 .reservation-summary {
     flex: 1;
     display: flex;
@@ -139,7 +139,7 @@
     font-size: 14px;
 }
 
-/* INPUTS */
+
 .summary-inputs {
     display: flex;
     flex-direction: column;
@@ -166,7 +166,6 @@
     border-color: var(--primary-button-color);
 }
 
-/* BOTONES */
 .summary-buttons {
     display: flex;
     gap: 15px;
