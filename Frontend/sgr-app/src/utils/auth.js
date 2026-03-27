@@ -13,3 +13,17 @@ export const isAdmin = () => {
     const decoded = decodeToken(token)
     return decoded?.id_rol === 1
 }
+
+export const isEmployee = () => {
+    const token = localStorage.getItem('token')
+    if (!token) return false
+    const decoded = decodeToken(token)
+    return decoded?.id_rol === 2
+}
+
+export const getRol = () => {
+    const token = localStorage.getItem('token')
+    if (!token) return null
+    const decoded = decodeToken(token)
+    return decoded?.id_rol
+}

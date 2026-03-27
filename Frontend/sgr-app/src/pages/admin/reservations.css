@@ -59,7 +59,6 @@
     color: var(--primary-color);
 }
 
-/* DETAIL PANEL */
 .reservation-detail {
     width: 300px;
     background-color: var(--secondary-color);

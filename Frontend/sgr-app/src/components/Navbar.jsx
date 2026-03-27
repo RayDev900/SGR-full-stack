@@ -17,10 +17,10 @@ function Navbar() {
                 <div className="desktop-menu">
                     <ul className='link-list'>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/menu">Menu</a></li>
-                        <li><a href="/services">Services</a></li>
-                        <li><a href="/about">About us</a></li>
-                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#areas">Areas</a></li>
+                        <li><a href="#testimonials">testimonials</a></li>
+                        <li><a href="contact">Contact</a></li>
                         {isAdmin() && (
                             <button className="btn-admin" onClick={() => navigate('/admin')}>Admin</button>
                     )}

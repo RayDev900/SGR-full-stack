@@ -83,35 +83,35 @@ const BookingForm = () => {
     return (
         <section className="booking-section">
             <form className="booking-form-container" onSubmit={handleSubmit}>
-                <h2 className="booking-title">Reserva tu mesa</h2>
+                <h2 className="booking-title">Reserve your table</h2>
                 <div className="booking-fields-grid">
                     <div className="booking-input-group">
-                        <label>Fecha de reserva</label>
+                        <label>Reservation date</label>
                         <div className="input-wrapper">
                             <input type="date" name="fecha" required value={formData.fecha} onChange={handleChange} />
-                            <span className="display-text">{formData.fecha || "Selecciona"}</span>
+                            <span className="display-text">{formData.fecha || "Select"}</span>
                             <GiCalendar className="icon-gold" />
                         </div>
                     </div>
                     <div className="booking-input-group">
-                        <label>Hora inicio</label>
+                        <label>Start time</label>
                         <div className="input-wrapper">
                             <input type="time" name="hora_inicio" required value={formData.hora_inicio} onChange={handleChange} />
-                            <span className="display-text">{formData.hora_inicio || "Selecciona"}</span>
+                            <span className="display-text">{formData.hora_inicio || "Select"}</span>
                             <GiSandsOfTime className="icon-gold" />
                         </div>
                     </div>
                     <div className="booking-input-group">
-                        <label>Hora fin</label>
+                        <label>End time</label>
                         <div className="input-wrapper">
                             <input type="time" name="hora_fin" required value={formData.hora_fin} onChange={handleChange} />
-                            <span className="display-text">{formData.hora_fin || "Selecciona"}</span>
+                            <span className="display-text">{formData.hora_fin || "Select"}</span>
                             <GiSandsOfTime className="icon-gold" />
                         </div>
                     </div>
 
                     <div className="booking-input-group">
-                        <label>Personas</label>
+                        <label>People</label>
                         <div className="input-wrapper">
                             <input 
                                 type="number" 
@@ -127,7 +127,7 @@ const BookingForm = () => {
                                 {!formData.cantidad_personas ? (
                                     <div className="placeholder-bar" />
                                 ) : (
-                                    <span>{formData.cantidad_personas} {formData.cantidad_personas === "1" ? "Persona" : "Personas"}</span>
+                                    <span>{formData.cantidad_personas} {formData.cantidad_personas === "1" ? "Person" : "people"}</span>
                                 )}
                             </div>
                             <GiThreeFriends className="icon-gold" />
@@ -158,7 +158,7 @@ const BookingForm = () => {
 
                 </div>
                 <button type="submit" className="booking-submit-btn">
-                    Ver disponibilidad
+                    Check availability
                 </button>
             </form>
         </section>

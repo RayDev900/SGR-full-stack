@@ -24,6 +24,17 @@ export const createReservation = (formData) =>
         body: JSON.stringify(formData)
     })
 
+
+export const updateReservationStatus = (id, status) =>
+    fetch(`${BASE_URL}/${id}/status`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${getToken()}`
+        },
+        body: JSON.stringify({ status })
+    })
+
 export const getAvailableSlots = (area_id, fecha) =>
     fetch(`${BASE_URL}/available-slots?area_id=${area_id}&fecha=${fecha}`, {
         headers: { 'Authorization': `Bearer ${getToken()}` }

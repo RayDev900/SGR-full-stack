@@ -4,6 +4,7 @@ import reservationsRouter from "./src/Modules/reservations/reservations.routes.j
 import statsRouter from "./src/Modules/stats/stats.routes.js"
 import areasRouter from "./src/Modules/areas/areas.routes.js"
 import tablesRouter from "./src/Modules/tables/tables.routes.js"
+import usersRouter from "./src/Modules/users/users.routes.js"
 import cors from "cors"
 
 const app = express()
@@ -30,6 +31,7 @@ app.use("/reservations", reservationsRouter)
 app.use("/stats", statsRouter)
 app.use("/areas", areasRouter)
 app.use("/tables", tablesRouter)
+app.use("/users", usersRouter)
 
 app.listen(4000, ()=>{
     console.log(`Servidor corriendo en el puerto http://localhost:${4000}`)

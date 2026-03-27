@@ -10,12 +10,12 @@ import eventos from '../../assets/eventos-area.jpg'
 import './areas.css'
 
 const areas = [
-    { id: 1, name: "Salón Principal", description: "Lorem ipsum dolor sit amet...", image: salon },
-    { id: 2, name: "Zona VIP", description: "Lorem ipsum dolor sit amet...", image: vip },
-    { id: 3, name: "Terraza", description: "Lorem ipsum dolor sit amet...", image: terraza },
+    { id: 1, name: "Main hall", description: "Lorem ipsum dolor sit amet...", image: salon },
+    { id: 2, name: "VIP area", description: "Lorem ipsum dolor sit amet...", image: vip },
+    { id: 3, name: "outdoor terrace", description: "Lorem ipsum dolor sit amet...", image: terraza },
     { id: 4, name: "Bar/Lounge", description: "Lorem ipsum dolor sit amet...", image: bar },
-    { id: 5, name: "Salón Privado", description: "Lorem ipsum dolor sit amet...", image: privado },
-    { id: 6, name: "Salón de Eventos", description: "Lorem ipsum dolor sit amet...", image: eventos }
+    { id: 5, name: "Private room", description: "Lorem ipsum dolor sit amet...", image: privado },
+    { id: 6, name: "Restaurant event hall", description: "Lorem ipsum dolor sit amet...", image: eventos }
 ]
 
 function Areas() {
@@ -35,7 +35,7 @@ function Areas() {
     };
 
     return (
-        <section className="section-areas">
+        <section className="section-areas" id='areas'>
             <div className="area-header">
                 <h2>Our Areas</h2>
             </div>

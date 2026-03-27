@@ -5,6 +5,7 @@ import { registerUser, loginUser } from "../../api/authApi";
 import plate1 from "../../assets/plate1.png"
 import plate2 from "../../assets/plate2.png"
 import "./auth.css"
+import ModalAccess from "./ModalAccess";
 
 function Auth() {
     const navigate = useNavigate();
@@ -35,12 +36,22 @@ function Auth() {
             } else {
                 alert(data.message || "Error in the operation")
             }
+
+            if (response.ok) {
+                localStorage.setItem('token', data.token)
+                const decoded = JSON.parse(atob(data.token.split('.')[1]))
+                if (decoded.id_rol === 1) navigate('/admin')
+                else if (decoded.id_rol === 2) navigate('/employee')
+                else navigate('/')
+            }
+
         } catch (error) {
             console.error("Error in the operation", error)
         }
     }        
 
-    return(
+    return<>
+    <ModalAccess/>
         <div className="auth-screen">
             <div className="auth-wrapper">  
                 <img src={plate1} alt="Plate 1" className="decor-img steak" />
@@ -112,19 +123,21 @@ function Auth() {
                         <button type="submit" className="btn-primary">
                             {isLogin ? 'Login' : 'Register'}
                         </button>
-                        <button 
-                            type="button" 
-                            className="btn-secondary"
-                            onClick={() => setIsLogin(true)}
-                        >
-                            Login
-                        </button>
+                        {!isLogin && (
+                            <button 
+                                type="button" 
+                                className="btn-secondary"
+                                onClick={() => setIsLogin(true)}
+                            >
+                                Login
+                            </button>
+                        )}
                     </div>
                 </form>
                 </div>
             </div>
         </div>
-    );
+    );</>
 }
 
 export default Auth

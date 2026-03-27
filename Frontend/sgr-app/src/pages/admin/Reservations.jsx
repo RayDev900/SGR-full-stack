@@ -33,8 +33,6 @@ const Reservations = () => {
 
     return (
         <div className="dashboard-screen">
-
-            {/* SIDEBAR */}
             <aside className="dashboard-sidebar">
                 <h2 className="sidebar-title"><span className="accent">B</span>risto</h2>
                 <nav className="sidebar-nav">
@@ -48,8 +46,6 @@ const Reservations = () => {
                     navigate('/')
                 }}>Logout</button>
             </aside>
-
-            {/* MAIN */}
             <main className="dashboard-main">
                 <div className="dashboard-header">
                     <h1 className="dashboard-title">Reservations</h1>
@@ -60,8 +56,6 @@ const Reservations = () => {
                     <p className="loading">Loading...</p>
                 ) : (
                     <div className="reservations-layout">
-
-                        {/* TABLE */}
                         <div className="reservations-table-container">
                             <table className="reservations-table">
                                 <thead>

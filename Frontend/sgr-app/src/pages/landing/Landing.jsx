@@ -5,10 +5,12 @@ import Areas from './Areas'
 import Testimonials from './Testimonials'
 import Booking from './Booking'
 import Footer from './Footer'
+import Modal from '../../components/WelcomeModal'
 
 const Landing = () => {
     return (
         <>
+            <Modal/>
             <Navbar />
             <Hero />
             <Services />

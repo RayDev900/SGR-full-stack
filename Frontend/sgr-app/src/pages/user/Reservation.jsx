@@ -77,8 +77,6 @@ useEffect(() => {
     return (
         <div className="reservation-screen">
             <div className="reservation-container">
-
-                {/* CALENDARIO */}
                 <div className="reservation-calendar">
                     <h3 className="calendar-month">
                         {monthName.charAt(0).toUpperCase() + monthName.slice(1)} {year}

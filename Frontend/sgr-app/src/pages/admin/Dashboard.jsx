@@ -175,7 +175,6 @@ const Dashboard = () => {
         </table>
     </div>
 
-    {/* CANCELLATION RATE */}
     <div className="chart-card rate-card">
         <span className="rate-icon">📉</span>
         <span className="rate-value">{cancellationRate.rate || 0}%</span>

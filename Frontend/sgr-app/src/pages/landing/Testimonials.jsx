@@ -3,22 +3,22 @@ import './testimonials.css';
 const testimonialsData = [
     {
     id: 1,
-    name: "Elena Rodríguez",
-    comment: "Una experiencia culinaria inigualable. El maridaje fue perfecto y la atención al detalle nos dejó sin palabras.",
+    name: "Alvaro Rodríguez",
+    comment: "An unparalleled culinary experience. The wine pairing was perfect, and the attention to detail left us speechless.",
     rating: 5,
     avatar: "https://i.pravatar.cc/150?u=elena"
     },
 {
     id: 2,
     name: "Marco Valenti",
-    comment: "El ambiente es sofisticado pero acogedor. Definitivamente el mejor risotto que he probado fuera de Italia.",
+    comment: "The atmosphere is sophisticated yet welcoming. Definitely the best risotto I've had outside of Italy.",
     rating: 5,
     avatar: "https://i.pravatar.cc/150?u=marco"
     },
     {
     id: 3,
     name: "Sofía Méndez",
-    comment: "Ideal para celebraciones especiales. La calidad de los ingredientes se nota en cada bocado. ¡Volveremos pronto!",
+    comment: "Perfect for special occasions. The quality of the ingredients shines through in every bite. We'll be back soon!",
     rating: 4,
     avatar: "https://i.pravatar.cc/150?u=sofia"
     }
@@ -26,8 +26,8 @@ const testimonialsData = [
 
 const Testimonials = () => {
     return (
-    <section className="testimonials-section">
-    <h2 className="testimonials-title">Lo que dicen nuestros clientes</h2>
+    <section className="testimonials-section" id='testimonials'>
+    <h2 className="testimonials-title">What our customers say</h2>
         <div className="testimonials-grid">
         {testimonialsData.map((testimonial) => (
             <div key={testimonial.id} className="testimonial-card">

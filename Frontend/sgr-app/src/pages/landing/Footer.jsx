@@ -14,7 +14,7 @@ const Footer = () => {
                 <span className="name"> Raydev</span>
             </div>
             <div className="made-with">
-                <span>Hecho con:</span>
+                <span>Made with:</span>
                 <div className="tech-icons-wrapper">
                     <SiReact className="tech-icon react" title="React" />
                     <SiExpress className="tech-icon express" title="Express.js" />
@@ -41,7 +41,7 @@ const Footer = () => {
                 <FaLinkedin />
                 </a>
             </div>
-            <p className="copy-text">© {currentYear} — Diseñado y desarrollado por Raydev</p>
+            <p className="copy-text">© {currentYear} — designed and developed for Raydev</p>
         </div>
 
         </div>

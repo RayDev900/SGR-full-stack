@@ -1,0 +1,67 @@
+.user-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-ban {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid #ff6b6b;
+    background: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-family);
+    transition: 0.3s;
+}
+
+.btn-ban:hover {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+.btn-unban {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid #4caf50;
+    background: none;
+    color: #4caf50;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-family);
+    transition: 0.3s;
+}
+
+.btn-unban:hover {
+    background-color: #4caf50;
+    color: white;
+}
+
+.role-select {
+    background-color: var(--card-color);
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: var(--primary-text-color);
+    padding: 5px 10px;
+    font-family: var(--font-family);
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+.role-select:focus {
+    border-color: var(--primary-button-color);
+}
+
+@media (max-width: 768px) {
+    .user-actions {
+        flex-direction: column;
+    }
+
+    .reservations-table th,
+    .reservations-table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
