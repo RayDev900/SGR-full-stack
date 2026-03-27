@@ -1,10 +1,11 @@
-const BASE_URL = 'http://localhost:4000/areas'
-const getToken = () => localStorage.getItem('token')
+const BASE_URL = `${import.meta.env.VITE_API_URL}/areas`;
+
+const getToken = () => localStorage.getItem('token');
 
 export const getAllAreas = () =>
     fetch(`${BASE_URL}/`, {
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    })
+    });
 
 export const createArea = (data) =>
     fetch(`${BASE_URL}/`, {
@@ -14,7 +15,7 @@ export const createArea = (data) =>
             'Authorization': `Bearer ${getToken()}`
         },
         body: JSON.stringify(data)
-    })
+    });
 
 export const updateArea = (id, data) =>
     fetch(`${BASE_URL}/${id}`, {
@@ -24,16 +25,16 @@ export const updateArea = (id, data) =>
             'Authorization': `Bearer ${getToken()}`
         },
         body: JSON.stringify(data)
-    })
+    });
 
 export const toggleArea = (id) =>
     fetch(`${BASE_URL}/${id}/toggle`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    })
+    });
 
 export const deleteArea = (id) =>
     fetch(`${BASE_URL}/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    })
+    });
