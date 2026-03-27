@@ -1,15 +1,17 @@
-const BASE_URL = 'http://localhost:4000/users'
-const getToken = () => localStorage.getItem('token')
+const API_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = `${API_URL}/users`;
+
+const getToken = () => localStorage.getItem('token');
 
 export const getAllUsers = () =>
     fetch(`${BASE_URL}/`, {
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    })
+    });
 
 export const getAllRoles = () =>
     fetch(`${BASE_URL}/roles`, {
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    })
+    });
 
 export const createUser = (data) =>
     fetch(`${BASE_URL}/create-user`, {
@@ -19,13 +21,13 @@ export const createUser = (data) =>
             'Authorization': `Bearer ${getToken()}`
         },
         body: JSON.stringify(data)
-    })
+    });
 
 export const toggleUserStatus = (id) =>
     fetch(`${BASE_URL}/${id}/toggle`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    })
+    });
 
 export const updateUserRole = (id, rol_id) =>
     fetch(`${BASE_URL}/${id}/role`, {
@@ -35,9 +37,9 @@ export const updateUserRole = (id, rol_id) =>
             'Authorization': `Bearer ${getToken()}`
         },
         body: JSON.stringify({ rol_id })
-    })
+    });
 
 export const getUserReservations = (id) =>
     fetch(`${BASE_URL}/${id}/reservations`, {
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    })
+    });
