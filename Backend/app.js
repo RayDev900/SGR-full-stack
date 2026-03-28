@@ -10,8 +10,7 @@ import cors from "cors";
 const app = express();
 
 const allowedOrigins = [
-    "http://localhost:5173", 
-    "https://TU-FRONT.vercel.app" 
+    "https://sgr-full-stack-1.vercel.app" 
 ];
 
 const corsOptions = {
