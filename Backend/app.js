@@ -9,18 +9,14 @@ import cors from "cors";
 
 const app = express();
 
-const allowedOrigins = [
-    "https://sgr-full-stack.vercel.app"
-];
-
 const corsOptions = {
     origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-    } else {
-        callback(new Error("Bloqueado por CORS"));
-    }
-},
+        if (!origin || origin.endsWith('.vercel.app')) {
+            callback(null, true);
+        } else {
+            callback(new Error("Bloqueado por CORS"));
+        }
+    },
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
