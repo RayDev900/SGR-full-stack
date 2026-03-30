@@ -65,7 +65,7 @@ useEffect(() => {
             const data = await response.json()
             if (response.ok) {
                 alert('Booking confirmed!')
-                navigate('/')
+                navigate('/profile')
             } else {
                 alert(data.message || 'Error confirming booking')
             }
