@@ -109,6 +109,12 @@ const getMyReservations = async (user_id) => {
 }
 
 const getAllReservations = async () => {
+    await pool.query(`
+        UPDATE reservations 
+        SET status = 'confirmed' 
+        WHERE fecha < CURRENT_DATE AND status = 'pending'
+    `)
+
     const query = `
         SELECT r.*, u.user_name, u.email, a.area_name
         FROM reservations r

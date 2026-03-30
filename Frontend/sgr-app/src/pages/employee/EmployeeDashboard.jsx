@@ -80,14 +80,14 @@ const EmployeeDashboard = () => {
         }
     }
 
-    const filtered = reservations.filter(r => {
-        const today = new Date().toISOString().split('T')[0]
-        const rDate = new Date(r.fecha).toISOString().split('T')[0]
-        if (filter === 'today') return rDate === today
-        if (filter === 'pending') return r.status === 'pending'
-        if (filter === 'confirmed') return r.status === 'confirmed'
-        return true
-    })
+const filtered = reservations.filter(r => {
+    const today = new Date().toLocaleDateString('en-CA') 
+    const rDate = r.fecha.split('T')[0]                  
+    if (filter === 'today') return rDate === today
+    if (filter === 'pending') return r.status === 'pending'
+    if (filter === 'confirmed') return r.status === 'confirmed'
+    return true
+})
 
     const getStatusColor = (status) => {
         if (status === 'cancelled') return 'status-cancelled'

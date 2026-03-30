@@ -49,7 +49,7 @@ useEffect(() => {
         const horaFin = disponible ? hora_fin : selectedSlot?.hora_fin
 
         if (!disponible && !selectedSlot) {
-            alert('Por favor selecciona un horario disponible')
+            alert('Please select an available time slot')
             return
         }
 

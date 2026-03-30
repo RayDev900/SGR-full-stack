@@ -27,17 +27,17 @@ useEffect(() => {
 }, [])
 
     const handleCancel = async (id) => {
-        if (!confirm('¿Estás seguro de cancelar esta reserva?')) return
+        if (!confirm('Are you sure you want to cancel this reservation?')) return
         try {
             const response = await cancelReservation(id)
             const data = await response.json()
             if (response.ok) {
-                alert('Reserva cancelada')
+                alert('Reservation cancelled')
                 setReservations(reservations.map(r => 
                     r.id === id ? { ...r, status: 'cancelled' } : r
                 ))
             } else {
-                alert(data.message || 'Error al cancelar')
+                alert(data.message || 'Error cancelling reservation')
             }
         } catch (error) {
             console.error(error)
