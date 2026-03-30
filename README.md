@@ -171,3 +171,40 @@ reservation-system/
 │
 └── README.md
 </pre>
+
+<h2>🧩 Backend Architecture</h2>
+
+<p>
+The backend follows a <strong>feature-based modular architecture</strong>, organizing code by domain
+instead of a flat MVC structure.
+</p>
+
+<p>
+Each module (<code>areas</code>, <code>reservations</code>, <code>users</code>, etc.) encapsulates its own logic, which allows:
+</p>
+
+<ul>
+  <li>Independent feature scalability</li>
+  <li>Cleaner and more maintainable code</li>
+  <li>Reduced coupling between components</li>
+</ul>
+
+<hr/>
+
+<h2>🎨 Frontend Structure</h2>
+
+<p>
+The frontend is organized based on <strong>user roles</strong>:
+</p>
+
+<ul>
+  <li><strong>admin/</strong> → Administration panel</li>
+  <li><strong>employee/</strong> → Reservation management</li>
+  <li><strong>user/</strong> → Customer interface</li>
+  <li><strong>auth/</strong> → Authentication</li>
+  <li><strong>landing/</strong> → Public page</li>
+</ul>
+
+<p>
+This structure improves scalability and maintains a clear <strong>separation of concerns</strong>.
+</p>
