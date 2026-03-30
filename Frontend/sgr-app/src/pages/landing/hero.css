@@ -60,6 +60,11 @@
     display: inline-block;
 }
 
+.btn1 a{
+    color: #fff;
+    text-decoration: none;
+}
+
 .btn:hover {
     background-color: #302c2c;
     transform: translateY(-4px);

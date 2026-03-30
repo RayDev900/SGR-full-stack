@@ -105,6 +105,11 @@
     font-weight: 600;
 }
 
+.btn-book a{
+    color: #232323;
+    text-decoration: none;
+}
+
 .profile-icon {
     color: var(--primary-button-color);
     cursor: pointer;

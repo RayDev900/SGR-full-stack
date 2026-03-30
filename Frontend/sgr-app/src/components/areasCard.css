@@ -26,6 +26,11 @@
     display: block; 
 }
 
+.btn a {
+    color: inherit;
+    text-decoration: none;
+}
+
 .btn-outline {
     background-color: #2a2d2a; 
     color: white;

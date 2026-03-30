@@ -76,7 +76,7 @@ const BookingForm = ({ datosIniciales }) => {
     };
 
     return (
-        <section className="booking-section">
+        <section className="booking-section" id='booking'>
             <form className="booking-form-container" onSubmit={handleSubmit}>
                 <h2 className="booking-title">Reserve your table</h2>
                 <div className="booking-fields-grid">
