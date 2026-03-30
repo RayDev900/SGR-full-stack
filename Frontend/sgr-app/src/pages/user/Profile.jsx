@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getMyReservations, cancelReservation } from '../../api/reservationsApi'
-import BookingForm from '../booking/BookingForm' 
+import BookingForm from '../landing/Booking' 
 import './profile.css'
 
 const Profile = () => {
