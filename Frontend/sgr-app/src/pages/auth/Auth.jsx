@@ -34,7 +34,6 @@ function Auth() {
                 localStorage.setItem('token', data.token)
                 alert(isLogin ? "Welcome back" : "Registration successful")
 
-                // ← NUEVO: recuperar datos de reserva si existen
                 const reservaTemp = sessionStorage.getItem('reservaTemp')
                 if (reservaTemp) {
                     const datosReserva = JSON.parse(reservaTemp)
@@ -52,11 +51,10 @@ function Auth() {
                     return
                 }
 
-                // Redirección normal por rol
                 const decoded = JSON.parse(atob(data.token.split('.')[1]))
                 if (decoded.id_rol === 1) navigate('/admin')
                 else if (decoded.id_rol === 2) navigate('/employee')
-                else navigate('/')
+                else navigate('/profile')
 
             } else {
                 alert(data.message || "Error in the operation")
