@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaUser, FaEnvelope, FaLock, FaTimes } from 'react-icons/fa';
 import { registerUser, loginUser } from "../../api/authApi";
+import { checkAvailability } from "../../api/reservationsApi"; // ← NUEVO
 import plate1 from "../../assets/plate1.png"
 import plate2 from "../../assets/plate2.png"
 import "./auth.css"
@@ -32,17 +33,33 @@ function Auth() {
             if (response.ok) {
                 localStorage.setItem('token', data.token)
                 alert(isLogin ? "Welcome back" : "Registration successful")
-                navigate('/')
-            } else {
-                alert(data.message || "Error in the operation")
-            }
 
-            if (response.ok) {
-                localStorage.setItem('token', data.token)
+                // ← NUEVO: recuperar datos de reserva si existen
+                const reservaTemp = sessionStorage.getItem('reservaTemp')
+                if (reservaTemp) {
+                    const datosReserva = JSON.parse(reservaTemp)
+                    sessionStorage.removeItem('reservaTemp')
+                    try {
+                        const res = await checkAvailability(datosReserva)
+                        navigate('/reservation', {
+                            state: { ...datosReserva, disponible: res.ok }
+                        })
+                    } catch {
+                        navigate('/reservation', {
+                            state: { ...datosReserva, disponible: false }
+                        })
+                    }
+                    return
+                }
+
+                // Redirección normal por rol
                 const decoded = JSON.parse(atob(data.token.split('.')[1]))
                 if (decoded.id_rol === 1) navigate('/admin')
                 else if (decoded.id_rol === 2) navigate('/employee')
                 else navigate('/')
+
+            } else {
+                alert(data.message || "Error in the operation")
             }
 
         } catch (error) {

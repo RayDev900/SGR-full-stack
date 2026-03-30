@@ -2,33 +2,31 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GiCalendar, GiSandsOfTime, GiThreeFriends, GiPin } from 'react-icons/gi';
 import './booking.css';
-import { checkAvailability, getAreas } from '../../api/reservationsApi'
+import { checkAvailability, getAreas } from '../../api/reservationsApi';
 
-
-const BookingForm = () => {
+const BookingForm = ({ datosIniciales }) => {
     const [areas, setAreas] = useState([]);
     const [formData, setFormData] = useState({ 
-        fecha: '', 
-        hora_inicio: '',  
-        hora_fin: '',      
-        cantidad_personas: '',  
-        area_id: ''        
+        fecha: datosIniciales?.fecha || '', 
+        hora_inicio: datosIniciales?.hora_inicio || '',  
+        hora_fin: datosIniciales?.hora_fin || '',      
+        cantidad_personas: datosIniciales?.cantidad_personas || '',  
+        area_id: datosIniciales?.area_id || ''        
     });
     const navigate = useNavigate();
 
-
-useEffect(() => {
-    const fetchAreas = async () => {
-        try {
-            const response = await getAreas()
-            const data = await response.json()
-            setAreas(data.areas || [])
-        } catch (error) {
-            console.error("Error cargando áreas:", error)
-        }
-    }
-    fetchAreas()
-}, [])
+    useEffect(() => {
+        const fetchAreas = async () => {
+            try {
+                const response = await getAreas();
+                const data = await response.json();
+                setAreas(data.areas || []);
+            } catch (error) {
+                console.error("Error cargando áreas:", error);
+            }
+        };
+        fetchAreas();
+    }, []);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -39,41 +37,42 @@ useEffect(() => {
 
         const token = localStorage.getItem('token');
         if (!token) {
+            sessionStorage.setItem('reservaTemp', JSON.stringify(formData)); 
             navigate('/auth');
             return;
         }
 
-try {
-    const response = await checkAvailability(formData)
-    const result = await response.json()
-    console.log("Respuesta check:", result)
-    
-    if (response.ok) {
-        navigate('/reservation', { 
-            state: { 
-                fecha: formData.fecha,
-                hora_inicio: formData.hora_inicio,
-                hora_fin: formData.hora_fin,
-                area_id: formData.area_id,
-                cantidad_personas: formData.cantidad_personas,
-                disponible: true
-            } 
-        })
-    } else {
-        navigate('/reservation', { 
-            state: { 
-                fecha: formData.fecha,
-                hora_inicio: formData.hora_inicio,
-                hora_fin: formData.hora_fin,
-                area_id: formData.area_id,
-                cantidad_personas: formData.cantidad_personas,
-                disponible: false
-            } 
-        })
-    }
-} catch (error) {
-    console.error("Error al verificar disponibilidad:", error)
-}
+        try {
+            const response = await checkAvailability(formData);
+            const result = await response.json();
+            console.log("Respuesta check:", result);
+            
+            if (response.ok) {
+                navigate('/reservation', { 
+                    state: { 
+                        fecha: formData.fecha,
+                        hora_inicio: formData.hora_inicio,
+                        hora_fin: formData.hora_fin,
+                        area_id: formData.area_id,
+                        cantidad_personas: formData.cantidad_personas,
+                        disponible: true
+                    } 
+                });
+            } else {
+                navigate('/reservation', { 
+                    state: { 
+                        fecha: formData.fecha,
+                        hora_inicio: formData.hora_inicio,
+                        hora_fin: formData.hora_fin,
+                        area_id: formData.area_id,
+                        cantidad_personas: formData.cantidad_personas,
+                        disponible: false
+                    } 
+                });
+            }
+        } catch (error) {
+            console.error("Error al verificar disponibilidad:", error);
+        }
     };
 
     return (

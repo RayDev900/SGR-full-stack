@@ -28,9 +28,9 @@ useEffect(() => {
         const fetchSlots = async () => {
             try {
                 const response = await getAvailableSlots(area_id, fecha)
-                console.log("Status slots:", response.status)  // ← agrega
+                console.log("Status slots:", response.status) 
                 const data = await response.json()
-                console.log("Slots data:", data)  // ← agrega
+                console.log("Slots data:", data)  
                 setSlots(data.slots || [])
             } catch (error) {
                 console.error(error)
@@ -64,10 +64,10 @@ useEffect(() => {
             })
             const data = await response.json()
             if (response.ok) {
-                alert('¡Reserva confirmada!')
+                alert('Booking confirmed!')
                 navigate('/')
             } else {
-                alert(data.message || 'Error al confirmar')
+                alert(data.message || 'Error confirming booking')
             }
         } catch (error) {
             console.error(error)
@@ -82,7 +82,7 @@ useEffect(() => {
                         {monthName.charAt(0).toUpperCase() + monthName.slice(1)} {year}
                     </h3>
                     <div className="calendar-grid">
-                        {['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'].map(d => (
+                        {['Son', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => (
                             <div key={d} className="calendar-weekday">{d}</div>
                         ))}
                         {Array(firstDay).fill(null).map((_, i) => (
@@ -97,18 +97,18 @@ useEffect(() => {
                     {disponible ? (
                         <div className="calendar-time">
                             <div className="time-block">
-                                <span className="time-label">Inicio</span>
+                                <span className="time-label">Start</span>
                                 <span className="time-value">{hora_inicio}</span>
                             </div>
                             <div className="time-divider">→</div>
                             <div className="time-block">
-                                <span className="time-label">Fin</span>
+                                <span className="time-label">End</span>
                                 <span className="time-value">{hora_fin}</span>
                             </div>
                         </div>
                     ) : (
                         <div className="slots-container">
-                            <p className="slots-title">🔴 Horario ocupado — Elige otro:</p>
+                            <p className="slots-title">🔴 Busy Schedule — Choose another:</p>
                             <div className="slots-grid">
                                 {slots.map((slot, i) => (
                                     <button
@@ -127,15 +127,15 @@ useEffect(() => {
                 </div>
                 <div className="reservation-summary">
                     <h2 className="summary-title">
-                        {disponible ? 'Confirmar Reserva' : '¡Horario Ocupado!'}
+                        {disponible ? 'Confirm Reservation' : '¡Busy Schedule!'}
                     </h2>
 
                     <div className="summary-item">
-                        <span className="summary-label">📅 Fecha</span>
+                        <span className="summary-label">📅 Date</span>
                         <span className="summary-value">{fecha}</span>
                     </div>
                     <div className="summary-item">
-                        <span className="summary-label">👥 Personas</span>
+                        <span className="summary-label">👥 People</span>
                         <span className="summary-value">{cantidad_personas}</span>
                     </div>
                     <div className="summary-item">
@@ -144,7 +144,7 @@ useEffect(() => {
                     </div>
                     {!disponible && selectedSlot && (
                         <div className="summary-item">
-                            <span className="summary-label">🕐 Nuevo horario</span>
+                            <span className="summary-label">🕐 new schedule</span>
                             <span className="summary-value">{selectedSlot.hora_inicio} → {selectedSlot.hora_fin}</span>
                         </div>
                     )}
@@ -153,7 +153,7 @@ useEffect(() => {
                         <input
                             type="text"
                             name="nombre_cliente"
-                            placeholder="Tu nombre"
+                            placeholder="Your name"
                             value={clientData.nombre_cliente}
                             onChange={handleChange}
                             className="summary-input"
@@ -162,7 +162,7 @@ useEffect(() => {
                         <input
                             type="text"
                             name="contacto_cliente"
-                            placeholder="Teléfono o email de contacto"
+                            placeholder="Phone or email"
                             value={clientData.contacto_cliente}
                             onChange={handleChange}
                             className="summary-input"
@@ -171,13 +171,13 @@ useEffect(() => {
                     </div>
 
                     <div className="summary-buttons">
-                        <button className="btn-back" onClick={() => navigate(-1)}>Volver</button>
+                        <button className="btn-back" onClick={() => navigate(-1)}>Back</button>
                         <button 
                             className="btn-confirm" 
                             onClick={handleConfirm}
                             disabled={!disponible && !selectedSlot}
                         >
-                            Confirmar
+                            Confirm Reservation
                         </button>
                     </div>
                 </div>

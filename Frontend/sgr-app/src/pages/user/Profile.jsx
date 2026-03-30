@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getMyReservations, cancelReservation } from '../../api/reservationsApi'
+import BookingForm from '../booking/BookingForm' 
 import './profile.css'
 
 const Profile = () => {
     const navigate = useNavigate()
     const [reservations, setReservations] = useState([])
-    const [filter, setFilter] = useState('all') 
+    const [filter, setFilter] = useState('all')
+    const [showBookingForm, setShowBookingForm] = useState(false) 
 
 useEffect(() => {
     const fetchReservations = async () => {
@@ -65,13 +67,20 @@ useEffect(() => {
                             <p className="profile-email">My reservations</p>
                         </div>
                     </div>
-                    <button className="btn-logout" onClick={() => {
-                        localStorage.removeItem('token')
-                        navigate('/')
-                    }}>
-                        Logout
-                    </button>
+                    <div className="profile-header-buttons"> 
+                        <button className="btn-new-reservation" onClick={() => setShowBookingForm(!showBookingForm)}>
+                            {showBookingForm ? 'Hide form' : '+ New Reservation'}
+                        </button>
+                        <button className="btn-logout" onClick={() => {
+                            localStorage.removeItem('token')
+                            navigate('/')
+                        }}>
+                            Logout
+                        </button>
+                    </div>
                 </div>
+                {showBookingForm && <BookingForm />}
+
                 <div className="profile-filters">
                     <button className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>All</button>
                     <button className={`filter-btn ${filter === 'active' ? 'active' : ''}`} onClick={() => setFilter('active')}>Active</button>
@@ -109,7 +118,6 @@ useEffect(() => {
                         ))
                     )}
                 </div>
-
             </div>
         </div>
     )
