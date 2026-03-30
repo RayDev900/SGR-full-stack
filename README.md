@@ -125,3 +125,49 @@ The system uses JWT-based authentication with passwords hashed using <strong>bcr
   <li><strong>Database:</strong> PostgreSQL (raw queries, no ORM)</li>
   <li><strong>Authentication:</strong> JWT + bcrypt</li>
 </ul>
+
+<h2>📁 Project Structure</h2>
+
+<pre>
+reservation-system/
+│
+├── Backend/
+│   ├── src/
+│   │   ├── Config/           # Configuration (DB, environment variables)
+│   │   ├── Middlewares/      # Authentication, validations, etc.
+│   │   ├── Modules/          # Feature-based modular architecture
+│   │   │   ├── areas/        # Area management
+│   │   │   ├── auth/         # Authentication logic
+│   │   │   ├── reservations/ # Reservation logic
+│   │   │   ├── stats/        # Analytics
+│   │   │   ├── tables/       # Table management
+│   │   │   └── users/        # User management
+│   │   ├── utils/            # Helper functions
+│   │   └── app.js            # Server entry point
+│   │
+│   ├── .env
+│   ├── package.json
+│   └── package-lock.json
+│
+├── Frontend/ (sgr-app)
+│   ├── public/
+│   ├── src/
+│   │   ├── api/              # API communication
+│   │   ├── assets/           # Static resources
+│   │   ├── components/       # Reusable components
+│   │   ├── pages/            # Role-based views
+│   │   │   ├── admin/
+│   │   │   ├── auth/
+│   │   │   ├── employee/
+│   │   │   ├── landing/
+│   │   │   └── user/
+│   │   ├── utils/            # Helpers
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles/
+│   │
+│   ├── package.json
+│   └── dist/
+│
+└── README.md
+</pre>
