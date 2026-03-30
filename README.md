@@ -208,3 +208,42 @@ The frontend is organized based on <strong>user roles</strong>:
 <p>
 This structure improves scalability and maintains a clear <strong>separation of concerns</strong>.
 </p>
+
+<h2>🚀 Deployment</h2>
+
+<p>
+The application is deployed and fully functional.
+</p>
+
+<a>https://sgr-full-stack.vercel.app/</a>
+
+<hr/>
+
+<h2>🔮 Future Improvements</h2>
+
+<ul>
+  <li>Event management system</li>
+  <li>Enhanced analytics dashboard</li>
+  <li>UI/UX improvements</li>
+</ul>
+
+<h2>📚 Key Learnings</h2>
+
+<p>During the development of this project:</p>
+
+<ul>
+  <li>Implementation of real-world business logic</li>
+  <li>Role-Based Access Control (RBAC) design</li>
+  <li>Secure authentication using JWT</li>
+  <li>Relational data modeling in PostgreSQL</li>
+  <li>Scalable backend architecture using modular design</li>
+</ul>
+
+<hr/>
+
+<h2>⭐ Final Notes</h2>
+
+<p>
+This project goes beyond a simple CRUD application by incorporating real business logic,
+validation rules, automation, and a scalable architecture.
+</p>
