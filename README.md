@@ -222,7 +222,7 @@ The application is deployed and fully functional.
 
 <p>
   <a href="https://sgr-full-stack.vercel.app/" target="_blank">
-    🚀 View Live Application
+    <img src="https://img.shields.io/badge/Live%20Demo-View%20App-00c853?style=for-the-badge&logo=vercel" />
   </a>
 </p>
 
