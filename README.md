@@ -17,6 +17,27 @@ The system addresses common issues such as double bookings, poor table allocatio
 lack of user role control, and the absence of analytical data for decision-making.
 </p>
 
+<h2>📸 Screenshots</h2>
+
+<details>
+  <summary>📷 View Screenshots (Click to expand)</summary>
+
+  <br/>
+
+  <h3>🏠 Landing Page</h3>
+  <p>Main entry point of the application where users can explore the platform.</p>
+  <img src="./assets/landing.png" width="800"/>
+
+  <h3>📊 Admin Dashboard</h3>
+  <p>Provides full control over users, reservations, tables, and analytics.</p>
+  <img src="./assets/admin.png" width="800"/>
+
+  <h3>📅 Reservation System</h3>
+  <p>Interface for creating and managing reservations with automatic validation.</p>
+  <img src="./assets/reservations.png" width="800"/>
+
+</details>
+
 <hr/>
 
 <h2>❗ Problem Statement</h2>
