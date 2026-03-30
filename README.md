@@ -1,5 +1,9 @@
 <h1>🍽️ Reservation Management System</h1>
-<a>https://sgr-full-stack.vercel.app/</a>
+<p>
+  <a href="https://sgr-full-stack.vercel.app/" target="_blank">
+    🚀 View Live Application
+  </a>
+</p>
 
 <h2>📖 Description</h2>
 <p>
@@ -216,7 +220,11 @@ This structure improves scalability and maintains a clear <strong>separation of 
 The application is deployed and fully functional.
 </p>
 
-<a>https://sgr-full-stack.vercel.app/</a>
+<p>
+  <a href="https://sgr-full-stack.vercel.app/" target="_blank">
+    🚀 View Live Application
+  </a>
+</p>
 
 <hr/>
 
