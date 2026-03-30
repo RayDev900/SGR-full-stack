@@ -7,7 +7,7 @@ function AreasCard({ area }) {
             <h3 className="area-name">{area.name}</h3>
             <p className="area-description">{area.description}</p>
             <button className="btn btn-outline">More details</button>
-            <button className="btn btn-primary">Book now</button>
+            <button className="btn btn-primary"><a href="#booking">Book now</a></button>
         </div>
     );
 }

@@ -35,7 +35,7 @@ function Navbar() {
                     ) : (
                         <button className="btn-login" onClick={() => navigate('/auth')}>Login</button>
                     )}
-                    <button className="btn-book">Book a Table</button>
+                    <button className="btn-book"><a href="#booking">Book a Table</a></button>
                 </div>
             </div>
                 <div className="mobile-menu">

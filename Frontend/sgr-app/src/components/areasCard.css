@@ -42,3 +42,19 @@
     color: #aaa;
     line-height: 1.4;
 }
+
+
+@media (max-width: 768px) {
+    .area-card {
+        padding: 15px;
+    }
+
+    .area-image {
+        height: 140px;
+    }
+
+    .btn {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
