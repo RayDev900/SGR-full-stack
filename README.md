@@ -1,0 +1,258 @@
+<h1>🍽️ Reservation Management System</h1>
+<p>
+  <a href="https://sgr-full-stack.vercel.app/" target="_blank">
+    🚀 View Live Application
+  </a>
+</p>
+
+<h2>📖 Description</h2>
+<p>
+This project is a restaurant reservation management system developed as a personal portfolio project.
+It simulates a real-world environment where reservations, users, areas, and tables must be managed efficiently,
+avoiding conflicts and improving operational organization.
+</p>
+
+<p>
+The system addresses common issues such as double bookings, poor table allocation,
+lack of user role control, and the absence of analytical data for decision-making.
+</p>
+
+<hr/>
+
+<h2>❗ Problem Statement</h2>
+<ul>
+  <li>Duplicate reservations and scheduling conflicts</li>
+  <li>Poor table availability management</li>
+  <li>Lack of area-based organization</li>
+  <li>No role-based access control</li>
+  <li>No analytics to understand demand patterns</li>
+</ul>
+
+<hr/>
+
+<h2>💡 Solution</h2>
+<p>A reservation management system was implemented with business logic that:</p>
+<ul>
+  <li>Prevents reservation overlaps automatically</li>
+  <li>Assigns tables based on availability within a selected area</li>
+  <li>Manages different user roles</li>
+  <li>Provides key business metrics</li>
+  <li>Improves both customer and staff experience</li>
+</ul>
+
+<hr/>
+
+<h2>⚙️ Key Features</h2>
+
+<h3>🧾 Reservation Management</h3>
+<ul>
+  <li>Create reservations</li>
+  <li>Cancel reservations</li>
+  <li>Automatic validation to prevent duplicates</li>
+  <li>Minimum reservation duration: 1 hour</li>
+  <li>Automatic table assignment based on availability and area</li>
+</ul>
+
+<h3>👥 User Management</h3>
+<ul>
+  <li>Create and manage users</li>
+  <li>View reservation history per user</li>
+</ul>
+
+<h3>🏢 Restaurant Management</h3>
+<ul>
+  <li>Manage areas</li>
+  <li>Manage tables</li>
+</ul>
+
+<h3>📊 Analytics</h3>
+<ul>
+  <li>Weekly reservations</li>
+  <li>Monthly reservations</li>
+  <li>Cancellation rate</li>
+  <li>Most demanded areas</li>
+</ul>
+
+<hr/>
+
+<h2>🔐 Authentication & Authorization</h2>
+<p>
+The system uses JWT-based authentication with passwords hashed using <strong>bcrypt</strong>.
+</p>
+
+<h3>User Roles</h3>
+<ul>
+  <li>
+    <strong>Admin</strong>
+    <ul>
+      <li>Access to analytics dashboard</li>
+      <li>Full management of Users, Reservations, Areas, Tables</li>
+      <li>View users' reservation history</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Employee</strong>
+    <ul>
+      <li>Create reservations</li>
+      <li>Manage existing reservations</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>User</strong>
+    <ul>
+      <li>Create reservations</li>
+      <li>Cancel reservations</li>
+      <li>View personal reservation history</li>
+    </ul>
+  </li>
+</ul>
+
+<hr/>
+
+<h2>🧠 Business Logic</h2>
+<ul>
+  <li>Prevention of duplicate reservations within the same time slot</li>
+  <li>Automatic availability management</li>
+  <li>Dynamic table assignment within areas</li>
+  <li>Minimum reservation duration enforcement</li>
+  <li>Role-Based Access Control (RBAC)</li>
+</ul>
+
+<hr/>
+
+<h2>🏗️ Architecture</h2>
+<ul>
+  <li><strong>Pattern:</strong> MVC (Model - View - Controller)</li>
+  <li><strong>Frontend:</strong> React + React Router + CSS</li>
+  <li><strong>Backend:</strong> Node.js + Express</li>
+  <li><strong>Database:</strong> PostgreSQL (raw queries, no ORM)</li>
+  <li><strong>Authentication:</strong> JWT + bcrypt</li>
+</ul>
+
+<h2>📁 Project Structure</h2>
+
+<pre>
+reservation-system/
+│
+├── Backend/
+│   ├── src/
+│   │   ├── Config/           # Configuration (DB, environment variables)
+│   │   ├── Middlewares/      # Authentication, validations, etc.
+│   │   ├── Modules/          # Feature-based modular architecture
+│   │   │   ├── areas/        # Area management
+│   │   │   ├── auth/         # Authentication logic
+│   │   │   ├── reservations/ # Reservation logic
+│   │   │   ├── stats/        # Analytics
+│   │   │   ├── tables/       # Table management
+│   │   │   └── users/        # User management
+│   │   ├── utils/            # Helper functions
+│   │   └── app.js            # Server entry point
+│   │
+│   ├── .env
+│   ├── package.json
+│   └── package-lock.json
+│
+├── Frontend/ (sgr-app)
+│   ├── public/
+│   ├── src/
+│   │   ├── api/              # API communication
+│   │   ├── assets/           # Static resources
+│   │   ├── components/       # Reusable components
+│   │   ├── pages/            # Role-based views
+│   │   │   ├── admin/
+│   │   │   ├── auth/
+│   │   │   ├── employee/
+│   │   │   ├── landing/
+│   │   │   └── user/
+│   │   ├── utils/            # Helpers
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles/
+│   │
+│   ├── package.json
+│   └── dist/
+│
+└── README.md
+</pre>
+
+<h2>🧩 Backend Architecture</h2>
+
+<p>
+The backend follows a <strong>feature-based modular architecture</strong>, organizing code by domain
+instead of a flat MVC structure.
+</p>
+
+<p>
+Each module (<code>areas</code>, <code>reservations</code>, <code>users</code>, etc.) encapsulates its own logic, which allows:
+</p>
+
+<ul>
+  <li>Independent feature scalability</li>
+  <li>Cleaner and more maintainable code</li>
+  <li>Reduced coupling between components</li>
+</ul>
+
+<hr/>
+
+<h2>🎨 Frontend Structure</h2>
+
+<p>
+The frontend is organized based on <strong>user roles</strong>:
+</p>
+
+<ul>
+  <li><strong>admin/</strong> → Administration panel</li>
+  <li><strong>employee/</strong> → Reservation management</li>
+  <li><strong>user/</strong> → Customer interface</li>
+  <li><strong>auth/</strong> → Authentication</li>
+  <li><strong>landing/</strong> → Public page</li>
+</ul>
+
+<p>
+This structure improves scalability and maintains a clear <strong>separation of concerns</strong>.
+</p>
+
+<h2>🚀 Deployment</h2>
+
+<p>
+The application is deployed and fully functional.
+</p>
+
+<p>
+  <a href="https://sgr-full-stack.vercel.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Live%20Demo-View%20App-00c853?style=for-the-badge&logo=vercel" />
+  </a>
+</p>
+
+<hr/>
+
+<h2>🔮 Future Improvements</h2>
+
+<ul>
+  <li>Event management system</li>
+  <li>Enhanced analytics dashboard</li>
+  <li>UI/UX improvements</li>
+</ul>
+
+<h2>📚 Key Learnings</h2>
+
+<p>During the development of this project:</p>
+
+<ul>
+  <li>Implementation of real-world business logic</li>
+  <li>Role-Based Access Control (RBAC) design</li>
+  <li>Secure authentication using JWT</li>
+  <li>Relational data modeling in PostgreSQL</li>
+  <li>Scalable backend architecture using modular design</li>
+</ul>
+
+<hr/>
+
+<h2>⭐ Final Notes</h2>
+
+<p>
+This project goes beyond a simple CRUD application by incorporating real business logic,
+validation rules, automation, and a scalable architecture.
+</p>
