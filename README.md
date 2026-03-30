@@ -26,16 +26,19 @@ lack of user role control, and the absence of analytical data for decision-makin
 
   <h3>🏠 Landing Page</h3>
   <p>Main entry point of the application where users can explore the platform.</p>
-  <img src="./assets/landing.png" width="800"/>
+  <img src="./asset/landing page.png" width="800"/>
 
   <h3>📊 Admin Dashboard</h3>
   <p>Provides full control over users, reservations, tables, and analytics.</p>
-  <img src="./assets/admin.png" width="800"/>
+  <img src="./asset/admin.png" width="800"/>
 
   <h3>📅 Reservation System</h3>
   <p>Interface for creating and managing reservations with automatic validation.</p>
-  <img src="./assets/reservations.png" width="800"/>
+  <img src="./asset/reservations.png" width="800"/>
 
+  <h3>👤 User Profile</h3>
+  <p>Personal dashboard where users can view their reservation history, manage bookings, and access account information.</p>
+  <img src="./asset/user.png" width="800"/>
 </details>
 
 <hr/>
