@@ -1,90 +1,127 @@
-🍽️ Reservation Management System
-📖 Description
+<h1>🍽️ Reservation Management System</h1>
 
-This project is a restaurant reservation management system developed as a personal portfolio project. It simulates a real-world environment where reservations, users, areas, and tables must be managed efficiently, avoiding conflicts and improving operational organization.
+<h2>📖 Description</h2>
+<p>
+This project is a restaurant reservation management system developed as a personal portfolio project.
+It simulates a real-world environment where reservations, users, areas, and tables must be managed efficiently,
+avoiding conflicts and improving operational organization.
+</p>
 
-The system addresses common issues such as double bookings, poor table allocation, lack of user role control, and the absence of analytical data for decision-making.
+<p>
+The system addresses common issues such as double bookings, poor table allocation,
+lack of user role control, and the absence of analytical data for decision-making.
+</p>
 
-❗ Problem Statement
+<hr/>
 
-The restaurant faces several operational challenges:
+<h2>❗ Problem Statement</h2>
+<ul>
+  <li>Duplicate reservations and scheduling conflicts</li>
+  <li>Poor table availability management</li>
+  <li>Lack of area-based organization</li>
+  <li>No role-based access control</li>
+  <li>No analytics to understand demand patterns</li>
+</ul>
 
-Duplicate reservations and scheduling conflicts
-Poor table availability management
-Lack of area-based organization
-No role-based access control
-No analytics to understand demand patterns
+<hr/>
 
-💡 Solution
+<h2>💡 Solution</h2>
+<p>A reservation management system was implemented with business logic that:</p>
+<ul>
+  <li>Prevents reservation overlaps automatically</li>
+  <li>Assigns tables based on availability within a selected area</li>
+  <li>Manages different user roles</li>
+  <li>Provides key business metrics</li>
+  <li>Improves both customer and staff experience</li>
+</ul>
 
-A reservation management system was implemented with business logic that:
+<hr/>
 
-Prevents reservation overlaps automatically
-Assigns tables based on availability within a selected area
-Manages different user roles
-Provides key business metrics
-Improves both customer and staff experience
+<h2>⚙️ Key Features</h2>
 
-⚙️ Key Features
+<h3>🧾 Reservation Management</h3>
+<ul>
+  <li>Create reservations</li>
+  <li>Cancel reservations</li>
+  <li>Automatic validation to prevent duplicates</li>
+  <li>Minimum reservation duration: 1 hour</li>
+  <li>Automatic table assignment based on availability and area</li>
+</ul>
 
-🧾 Reservation Management
-  Create reservations
-  Cancel reservations
-  Automatic validation to prevent duplicates
-  Minimum reservation duration: 1 hour
-  Automatic table assignment based on availability and area
-  
-👥 User Management
-  Create and manage users
-  View reservation history per user
-  
-🏢 Restaurant Management
-  Manage areas
-  Manage tables
+<h3>👥 User Management</h3>
+<ul>
+  <li>Create and manage users</li>
+  <li>View reservation history per user</li>
+</ul>
 
-📊 Analytics
-  Weekly reservations
-  Monthly reservations
-  Cancellation rate
-  Most demanded areas
+<h3>🏢 Restaurant Management</h3>
+<ul>
+  <li>Manage areas</li>
+  <li>Manage tables</li>
+</ul>
 
+<h3>📊 Analytics</h3>
+<ul>
+  <li>Weekly reservations</li>
+  <li>Monthly reservations</li>
+  <li>Cancellation rate</li>
+  <li>Most demanded areas</li>
+</ul>
 
-🔐 Authentication & Authorization
+<hr/>
 
-The system uses JWT-based authentication with passwords hashed using bcrypt.
+<h2>🔐 Authentication & Authorization</h2>
+<p>
+The system uses JWT-based authentication with passwords hashed using <strong>bcrypt</strong>.
+</p>
 
-User Roles:
+<h3>User Roles</h3>
+<ul>
+  <li>
+    <strong>Admin</strong>
+    <ul>
+      <li>Access to analytics dashboard</li>
+      <li>Full management of Users, Reservations, Areas, Tables</li>
+      <li>View users' reservation history</li>
+    </ul>
+  </li>
 
-Admin
-  Access to analytics dashboard
-  Full management of:
-  Users
-  Reservations
-  Areas
-  Tables
-  View users' reservation history
+  <li>
+    <strong>Employee</strong>
+    <ul>
+      <li>Create reservations</li>
+      <li>Manage existing reservations</li>
+    </ul>
+  </li>
 
-Employee
-  Create reservations
-  Manage existing reservations
+  <li>
+    <strong>User</strong>
+    <ul>
+      <li>Create reservations</li>
+      <li>Cancel reservations</li>
+      <li>View personal reservation history</li>
+    </ul>
+  </li>
+</ul>
 
-User
-  Create reservations
-  Cancel reservations
-  View personal reservation history
+<hr/>
 
-🧠 Business Logic
+<h2>🧠 Business Logic</h2>
+<ul>
+  <li>Prevention of duplicate reservations within the same time slot</li>
+  <li>Automatic availability management</li>
+  <li>Dynamic table assignment within areas</li>
+  <li>Minimum reservation duration enforcement</li>
+  <li>Role-Based Access Control (RBAC)</li>
+</ul>
 
-This system goes beyond a basic CRUD by implementing real-world logic:
-Prevention of duplicate reservations within the same time slot
-Automatic availability management
-Dynamic table assignment within areas
-Minimum reservation duration enforcement
-Role-Based Access Control (RBAC)
+<hr/>
 
-🏗️ Architecture
-Pattern: MVC (Model - View - Controller)
-Frontend: React + React Router + CSS
-Backend: Node.js + Express
-Database: PostgreSQL (raw queries, no ORM)
-Authentication: JWT + bcrypt
+<h2>🏗️ Architecture</h2>
+<ul>
+  <li><strong>Pattern:</strong> MVC (Model - View - Controller)</li>
+  <li><strong>Frontend:</strong> React + React Router + CSS</li>
+  <li><strong>Backend:</strong> Node.js + Express</li>
+  <li><strong>Database:</strong> PostgreSQL (raw queries, no ORM)</li>
+  <li><strong>Authentication:</strong> JWT + bcrypt</li>
+</ul>
