@@ -26,7 +26,7 @@ lack of user role control, and the absence of analytical data for decision-makin
 
   <h3>🏠 Landing Page</h3>
   <p>Main entry point of the application where users can explore the platform.</p>
-  <img src="./asset/landing page.png" width="800"/>
+  <img src="./asset/landing.png" width="800"/>
 
   <h3>📊 Admin Dashboard</h3>
   <p>Provides full control over users, reservations, tables, and analytics.</p>
