@@ -25,7 +25,6 @@ function Navbar() {
                         <li><a href="#services">Services</a></li>
                         <li><a href="#areas">Areas</a></li>
                         <li><a href="#testimonials">testimonials</a></li>
-                        <li><a href="contact">Contact</a></li>
                         {isAdmin() && (
                             <button className="btn-admin" onClick={() => navigate('/admin')}>Admin</button>
                         )}
@@ -53,7 +52,7 @@ function Navbar() {
                                 <li><a href="#services" onClick={() => setIsMenuOpen(false)}>Services</a></li>
                                 <li><a href="#areas" onClick={() => setIsMenuOpen(false)}>Areas</a></li>
                                 <li><a href="#testimonials" onClick={() => setIsMenuOpen(false)}>Testimonials</a></li>
-                                <li><a href="/contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
+                                
                                 {isAdmin() && (
                                     <button className="btn-admin" onClick={() => { navigate('/admin'); setIsMenuOpen(false) }}>Admin</button>
                                 )}
