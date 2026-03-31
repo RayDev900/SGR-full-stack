@@ -10,6 +10,11 @@ function Navbar() {
     const navigate = useNavigate()
     const token = localStorage.getItem('token')
 
+    const scrollToBooking = () => {
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' })
+        setIsMenuOpen(false)
+    }
+
     return(
         <nav className="navbar">
             <h2 className="p-title"><span className='title-accent'>B</span><span className='title-text'>risto</span></h2>
@@ -23,42 +28,46 @@ function Navbar() {
                         <li><a href="contact">Contact</a></li>
                         {isAdmin() && (
                             <button className="btn-admin" onClick={() => navigate('/admin')}>Admin</button>
-                    )}
+                        )}
                     </ul>
-                <div className='nav-buttons'>
-                    {token ? (
-                        <FaUserCircle 
-                            size={32} 
-                            className="profile-icon" 
-                            onClick={() => navigate('/profile')}
-                        />
-                    ) : (
-                        <button className="btn-login" onClick={() => navigate('/auth')}>Login</button>
-                    )}
-                    <button className="btn-book"><a href="#booking">Book a Table</a></button>
+                    <div className='nav-buttons'>
+                        {token ? (
+                            <FaUserCircle 
+                                size={32} 
+                                className="profile-icon" 
+                                onClick={() => navigate('/profile')}
+                            />
+                        ) : (
+                            <button className="btn-login" onClick={() => navigate('/auth')}>Login</button>
+                        )}
+                        <button className="btn-book" onClick={scrollToBooking}>Book a Table</button>
+                    </div>
                 </div>
-            </div>
                 <div className="mobile-menu">
-                    {isMenuOpen ? <RxCross1 size={24} onClick={() => {setIsMenuOpen(!isMenuOpen)}}/> : <RxHamburgerMenu size={24} onClick={() => {setIsMenuOpen(!isMenuOpen)}}/>}
+                    {isMenuOpen ? <RxCross1 size={24} onClick={() => setIsMenuOpen(!isMenuOpen)}/> : <RxHamburgerMenu size={24} onClick={() => setIsMenuOpen(!isMenuOpen)}/>}
                     {isMenuOpen && (
                         <div className='mobile-dropdown'>
-                            <RxCross1 size={24} onClick={() => {setIsMenuOpen(!isMenuOpen)}} className='close-icon'/>
+                            <RxCross1 size={24} onClick={() => setIsMenuOpen(!isMenuOpen)} className='close-icon'/>
                             <ul>
-                                <li><a href="/">Home</a></li>
-                                <li><a href="/menu">Menu</a></li>
-                                <li><a href="/about">About</a></li>
-                                <li><a href="/contact">Contact</a></li>
+                                <li><a href="/" onClick={() => setIsMenuOpen(false)}>Home</a></li>
+                                <li><a href="#services" onClick={() => setIsMenuOpen(false)}>Services</a></li>
+                                <li><a href="#areas" onClick={() => setIsMenuOpen(false)}>Areas</a></li>
+                                <li><a href="#testimonials" onClick={() => setIsMenuOpen(false)}>Testimonials</a></li>
+                                <li><a href="/contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
+                                {isAdmin() && (
+                                    <button className="btn-admin" onClick={() => { navigate('/admin'); setIsMenuOpen(false) }}>Admin</button>
+                                )}
                             </ul>
                             {token ? (
                                 <FaUserCircle 
                                     size={32} 
                                     className="profile-icon" 
-                                    onClick={() => navigate('/profile')}
+                                    onClick={() => { navigate('/profile'); setIsMenuOpen(false) }}
                                 />
                             ) : (
-                                <button className="btn-login" onClick={() => navigate('/auth')}>Login</button>
+                                <button className="btn-login" onClick={() => { navigate('/auth'); setIsMenuOpen(false) }}>Login</button>
                             )}
-                            <button className="btn-book">Book a Table</button>
+                            <button className="btn-book" onClick={scrollToBooking}>Book a Table</button>
                         </div>
                     )}
                 </div>
