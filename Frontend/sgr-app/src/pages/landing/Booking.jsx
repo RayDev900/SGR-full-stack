@@ -83,7 +83,14 @@ const BookingForm = ({ datosIniciales }) => {
                     <div className="booking-input-group">
                         <label>Reservation date</label>
                         <div className="input-wrapper">
-                            <input type="date" name="fecha" required value={formData.fecha} onChange={handleChange} />
+                            <input 
+                            type="date" 
+                            name="fecha" 
+                            required 
+                            value={formData.fecha} 
+                            onChange={handleChange} 
+                            min={new Date().toISOString().split('T')[0]}
+                            />
                             <span className="display-text">{formData.fecha || "Select"}</span>
                             <GiCalendar className="icon-gold" />
                         </div>
