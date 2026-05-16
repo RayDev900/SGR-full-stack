@@ -41,7 +41,7 @@ const Footer = () => {
                 <FaLinkedin />
                 </a>
             </div>
-            <p className="copy-text">© {currentYear} — designed and developed for Raydev</p>
+            <p className="copy-text">© {currentYear} — designed and developed for Raydevklk</p>
         </div>
 
         </div>
