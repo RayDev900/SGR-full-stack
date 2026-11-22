@@ -1,13 +1,14 @@
 import express from 'express'
 import tablesController from './tables.controller.js'
 import authMiddleware from '../auth/auth.js'
+import authorize from '../../Middlewares/authorize.js'
 
 const tablesRouter = express.Router()
 
-tablesRouter.get('/:area_id', authMiddleware, tablesController.getTablesByArea)
-tablesRouter.post('/', authMiddleware, tablesController.createTable)
-tablesRouter.put('/:id', authMiddleware, tablesController.updateTable)
-tablesRouter.patch('/:id/toggle', authMiddleware, tablesController.toggleTable)
-tablesRouter.delete('/:id', authMiddleware, tablesController.deleteTable)
+tablesRouter.get('/:area_id', authMiddleware, authorize('admin'), tablesController.getTablesByArea)
+tablesRouter.post('/', authMiddleware, authorize('admin'), tablesController.createTable)
+tablesRouter.put('/:id', authMiddleware, authorize('admin'), tablesController.updateTable)
+tablesRouter.patch('/:id/toggle', authMiddleware, authorize('admin'), tablesController.toggleTable)
+tablesRouter.delete('/:id', authMiddleware, authorize('admin'), tablesController.deleteTable)
 
 export default tablesRouter

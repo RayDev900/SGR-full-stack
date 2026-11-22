@@ -238,6 +238,33 @@ The frontend is organized based on <strong>user roles</strong>:
 This structure improves scalability and maintains a clear <strong>separation of concerns</strong>.
 </p>
 
+<h2>💻 Run locally</h2>
+
+<p><strong>1. Backend</strong></p>
+<pre>
+cd Backend
+npm install
+cp .env.example .env      # Windows: copy .env.example .env
+# Edit .env and set DATABASE_URL (PostgreSQL), JWT_SECRET_KEY and JWT_EXPIRES
+npm start                 # http://localhost:10000/test
+</pre>
+
+<p><strong>2. Frontend</strong></p>
+<pre>
+cd Frontend/sgr-app
+npm install
+# .env already points VITE_API_URL to http://localhost:10000
+npm run dev
+</pre>
+
+<p>
+The backend needs a reachable PostgreSQL database. If <code>DATABASE_URL</code> is missing, the server
+still starts but every database-backed endpoint fails with <code>ECONNREFUSED :5432</code>.
+Use a remote connection string (as in deployment) or a local PostgreSQL instance.
+</p>
+
+<hr/>
+
 <h2>🚀 Deployment</h2>
 
 <p>
@@ -249,6 +276,43 @@ The application is deployed and fully functional.
     <img src="https://img.shields.io/badge/Live%20Demo-View%20App-00c853?style=for-the-badge&logo=vercel" />
   </a>
 </p>
+
+<p><strong>Environment variables</strong></p>
+<table>
+  <thead><tr><th>Variable</th><th>Where</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>DATABASE_URL</code></td><td>Backend</td><td>PostgreSQL connection string (required)</td></tr>
+    <tr><td><code>JWT_SECRET_KEY</code></td><td>Backend</td><td>Long random secret used to sign tokens (required)</td></tr>
+    <tr><td><code>JWT_EXPIRES</code></td><td>Backend</td><td>Token lifetime, e.g. <code>2h</code> (default)</td></tr>
+    <tr><td><code>PORT</code></td><td>Backend</td><td>Listen port (Render uses 10000)</td></tr>
+    <tr><td><code>CORS_ORIGINS</code></td><td>Backend</td><td>Extra allowed origins, comma separated</td></tr>
+    <tr><td><code>CLOUDINARY_CLOUD_NAME / API_KEY / API_SECRET</code></td><td>Backend</td><td>Profile photo uploads. Without them, photos are stored as data URLs (max 2 MB)</td></tr>
+    <tr><td><code>VITE_API_URL</code></td><td>Frontend</td><td>Backend base URL, e.g. <code>https://your-api.onrender.com</code></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Backend (Render / Node host)</strong></p>
+<pre>
+npm install
+npm run migrate        # applies idempotent SQL migrations (adds users.foto_url)
+npm start
+</pre>
+<ul>
+  <li>Expose <code>GET /health</code> for the platform health check.</li>
+  <li>RBAC runs on the server: <code>1</code> admin, <code>2</code> employee, <code>3</code> user.</li>
+  <li>Photo uploads accept JPG/PNG/WebP up to 2 MB and are resized to 512px on Cloudinary.</li>
+</ul>
+
+<p><strong>Frontend (Vercel)</strong></p>
+<pre>
+cd Frontend/sgr-app
+npm install
+npm run build          # output: dist/
+</pre>
+<ul>
+  <li>Set <code>VITE_API_URL</code> in the Vercel dashboard before building.</li>
+  <li><code>vercel.json</code> rewrites unknown paths to <code>index.html</code> so client-side routes work on refresh.</li>
+</ul>
 
 <hr/>
 

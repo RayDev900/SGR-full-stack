@@ -14,19 +14,19 @@ const getDashboardStats = async () => {
 }
 
 const getReservationsByDay = async (filter) => {
+    // El filtro viaja como parámetro: nunca se interpola en la consulta.
     const query = `
         SELECT fecha, COUNT(*) as total
         FROM reservations
         WHERE status != 'cancelled'
-        AND fecha >= CASE 
-            WHEN '${filter}' = 'week' THEN CURRENT_DATE - INTERVAL '7 days'
-            WHEN '${filter}' = 'month' THEN DATE_TRUNC('month', CURRENT_DATE)
+        AND fecha >= CASE
+            WHEN $1 = 'month' THEN DATE_TRUNC('month', CURRENT_DATE)
             ELSE CURRENT_DATE - INTERVAL '7 days'
         END
         GROUP BY fecha
         ORDER BY fecha ASC
     `
-    const { rows } = await pool.query(query)
+    const { rows } = await pool.query(query, [filter === 'month' ? 'month' : 'week'])
     return rows
 }
 

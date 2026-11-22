@@ -1,231 +1,302 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
 
-.navbar {
-    position: fixed;
-    font-family: var(--font-family);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 50px;
-    width: 100%;
-    z-index: 20; 
-    background: rgba(0, 0, 0, 0.8);
-}
+.nav-bar {
+    --gold-line: rgba(229, 201, 139, 0.25);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-.p-title {
-    color: var(--primary-text-color);
-}
-
-.title-accent {
-    font-size: 38px;
-    font-weight: 600;
-}
-
-.title-text {
-    font-size: 32px;
-    font-weight: 300;
-}
-
-.nav-links {
-    width: 70%;
-    display: flex;
-    align-items: center;
-}
-
-.desktop-menu {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-left: 10px;
-    width: 100%;
-}
-
-.nav-buttons {
-    margin-left: auto;
-}
-
-.link-list {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-}
-
-.link-list li a {
-    font-size: 14px;
-    text-decoration: none;
-    color: var(--primary-text-color);
-    text-transform: uppercase;
-    font-weight: 200;
-    position: relative;
-    display: inline-block; 
-}
-
-.link-list li a::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0%;
-    height: 1px;
-    background-color: var(--primary-text-color);
-    transition: width 0.3s ease;
-}
-
-.link-list li a:hover::after {
-    width: 100%;
-}
-
-.btn-login {
-    padding: 8px 20px;
-    background-color: var(--secondary-button-color);
-    margin: 5px;
-    border: none;
-    color: #232323;
-    font-weight: 500;
-    border-radius: 20px;
-    transition: background-color 0.3s ease;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.btn-book {
-    padding: 8px 20px;
-    background-color: var(--primary-button-color);
-    margin: 5px;
-    border: none;
-    color: #232323;
-    font-weight: 500;
-    border-radius: 20px;
-    transition: background-color 0.3s ease;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.btn-book a{
-    color: #232323;
-    text-decoration: none;
-}
-
-.profile-icon {
-    color: var(--primary-button-color);
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-admin {
-    background-color: var(--secondary-button-color);
-    color: white;
-    padding: 8px 20px;
-    border-radius: 20px;
-    border: none;
-    cursor: pointer;
-    font-family: var(--font-family);
-    transition: 0.3s;
-}
-
-.btn-admin:hover {
-    background-color: var(--secondary-hover-color);
-}
-
-.profile-icon:hover {
-    color: var(--primary-hover-color);
-    transform: scale(1.1);
-}
-
-.btn-book:hover {
-    background-color: var(--primary-hover-color);
-}
-
-.btn-login:hover {
-    background-color: var(--secondary-hover-color);
-}
-
-.mobile-menu {
-    display: none;
-    color: var(--primary-text-color);
-    cursor: pointer;
-    position: relative;
-}
-
-.mobile-menu > div {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;
-    background-color: rgba(20, 20, 20, 0.97);
+    z-index: 40;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.5s var(--ease-out), border-color 0.5s var(--ease-out), backdrop-filter 0.5s var(--ease-out);
+}
+
+.nav-bar.is-scrolled {
+    background: rgba(15, 17, 14, 0.88);
+    border-bottom-color: var(--hairline, rgba(255, 255, 255, 0.07));
+    backdrop-filter: blur(14px);
+}
+
+.nav-inner {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 2rem;
-    z-index: 30; 
-    animation: fadeIn 0.25s ease;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 22px 9%;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to   { opacity: 1; transform: translateY(0); }
+/* ---------- Marca ---------- */
+.nav-brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--primary-text-color);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    line-height: 1;
+    cursor: pointer;
 }
 
-.mobile-menu ul {
+.nav-brand-mark {
+    font-size: 2.05rem;
+    font-weight: 500;
+    color: var(--primary-button-color);
+}
+
+.nav-brand-name {
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* ---------- Enlaces ---------- */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 2.6vw, 42px);
+    margin: 0 auto;
+    padding: 0;
     list-style: none;
+}
+
+.nav-links button,
+.nav-overlay-links button {
+    position: relative;
+    padding: 6px 0;
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s var(--ease-out);
+}
+
+.nav-links button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--primary-button-color);
+    transition: width 0.45s var(--ease-out);
+}
+
+.nav-links button:hover { color: var(--primary-text-color); }
+.nav-links button:hover::after { width: 100%; }
+
+/* ---------- Acciones ---------- */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-admin,
+.nav-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 4px;
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s var(--ease-out);
+}
+
+.nav-admin svg { color: var(--primary-button-color); font-size: 1rem; }
+.nav-admin:hover,
+.nav-login:hover { color: var(--primary-button-color); }
+
+.nav-account {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary-button-color);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.nav-account:hover {
+    background: var(--primary-button-color);
+    color: var(--primary-color);
+}
+
+.nav-book {
+    position: relative;
+    overflow: hidden;
+    padding: 13px 26px;
+    border: 1px solid var(--primary-button-color);
+    border-radius: 2px;
+    background: var(--primary-button-color);
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.4s var(--ease-out);
+}
+
+.nav-book::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--primary-hover-color, #c29b4e);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.nav-book:hover::before { transform: scaleX(1); }
+
+.nav-book:hover { color: var(--primary-color); }
+.nav-book > * { position: relative; z-index: 1; }
+
+.nav-bar :focus-visible {
+    outline: 2px solid var(--primary-button-color);
+    outline-offset: 4px;
+}
+
+/* ---------- Menú móvil ---------- */
+.nav-toggle {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary-button-color);
+    cursor: pointer;
+}
+
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 39;
     display: flex;
     flex-direction: column;
+    padding: 24px 24px 40px;
+    overflow-y: auto;
+    background: rgba(15, 17, 14, 0.98);
+    animation: nav-fade 0.4s var(--ease-out) both;
+}
+
+.nav-overlay-head {
+    display: flex;
     align-items: center;
-    gap: 1.8rem;
+    justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--gold-line);
 }
 
-.mobile-menu ul li a {
-    font-size: 1.3rem;
-    text-decoration: none;
-    color: #ffffff;
+.nav-overlay-brand {
+    color: var(--primary-text-color);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.nav-overlay-close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary-button-color);
+    cursor: pointer;
+}
+
+.nav-overlay-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-overlay-links button {
+    padding: 10px 0;
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.nav-overlay-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.nav-overlay-login {
+    padding: 14px;
+    border: 1px solid var(--gold-line);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--primary-text-color);
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    font-weight: 300;
-    letter-spacing: 2px;
-    transition: opacity 0.2s ease;
+    cursor: pointer;
 }
 
-.mobile-menu ul li a:hover {
-    opacity: 0.6;
+.nav-overlay-actions .nav-book { text-align: center; }
+
+@keyframes nav-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-.mobile-menu .btn-login,
-.mobile-menu .btn-book {
-    width: 200px;
-    padding: 12px 20px;
-    font-size: 0.95rem;
-    display: block;
-    text-align: center;
-    margin: 4px 0;
+@media (max-width: 900px) {
+    .nav-inner { padding: 18px 24px; }
+    .nav-links,
+    .nav-actions { display: none; }
+    .nav-toggle { display: grid; }
 }
 
-@media (max-width: 768px) {
-    .navbar {
-        padding: 20px 24px;
-    }
+@media (max-height: 620px) {
+    .nav-overlay-links { margin: 16px 0; }
+    .nav-overlay-links button { padding: 7px 0; font-size: 1.6rem; }
+}
 
-    .nav-links {
-        width: auto;
-    }
-
-    .desktop-menu {
-        display: none;
-    }
-
-    .mobile-menu {
-        display: block;
-    }
-
-    .close-icon{
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        font-size: 1.5rem;
-        cursor: pointer;
-    }
+@media (prefers-reduced-motion: reduce) {
+    .nav-bar,
+    .nav-links button::after,
+    .nav-book::before,
+    .nav-overlay { transition: none !important; animation: none !important; }
 }

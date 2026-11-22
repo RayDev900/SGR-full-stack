@@ -1,287 +1,183 @@
-.areas-grid {
+/* Estilos propios de la página Areas del admin.
+   Usa dashboard.css (layout, .panel, .empty-state, .link-btn, .skeleton) y admin-ui.css (botones, campos, diálogos).
+   Todas las clases llevan prefijo adm- para no chocar con .area-card del sitio público. */
+
+.adm-subtitle {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Cuadrícula de áreas ---------- */
+.adm-areas-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 20px;
 }
 
-.area-card {
-    background-color: var(--secondary-color);
-    border-radius: 15px;
-    padding: 25px;
-    border: 1px solid #2a2a2a;
+.adm-skeleton-card { min-height: 230px; }
+
+.adm-area-card {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    transition: 0.3s;
+    gap: 14px;
+    padding: 28px;
+    transition: border-color 0.4s var(--ease-out);
 }
 
-.area-card:hover {
-    border-color: var(--primary-button-color);
-    transform: translateY(-3px);
-}
+.adm-area-card:hover { border-color: var(--gold-line); }
 
-.area-inactive {
-    opacity: 0.5;
-}
-
-.area-card-header {
+.adm-area-head {
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
+    gap: 16px;
+}
+
+.adm-area-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.adm-switch-group {
+    display: flex;
     align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
-.area-name {
-    color: var(--primary-text-color);
-    font-size: 18px;
-    font-weight: 600;
+.adm-switch-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    transition: color 0.3s;
 }
 
-.area-desc {
-    color: #888;
-    font-size: 14px;
+.adm-switch-label.is-on { color: var(--success-color); }
+
+.adm-area-desc {
+    flex: 1;
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.7);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.area-capacity {
-    color: var(--primary-button-color);
-    font-size: 14px;
+.adm-area-capacity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
 }
 
-.area-actions {
+.adm-area-capacity svg { font-size: 1.2rem; color: var(--primary-button-color); }
+
+.adm-area-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+}
+
+.adm-area-actions {
     display: flex;
     gap: 8px;
-    margin-top: 5px;
-    flex-wrap: wrap;
 }
 
-.btn-edit {
-    flex: 1;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid var(--primary-button-color);
-    background: none;
-    color: var(--primary-button-color);
-    cursor: pointer;
-    font-size: 12px;
-    font-family: var(--font-family);
-    transition: 0.3s;
-}
+/* Un área inactiva se atenúa, pero sus controles siguen visibles */
+.is-inactive .dim { opacity: 0.5; }
 
-.btn-edit:hover {
-    background-color: var(--primary-button-color);
-    color: var(--primary-color);
-}
-
-.btn-tables {
-    flex: 1;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #4b5a2c;
-    background: none;
-    color: #5C6A3D;
-    cursor: pointer;
-    font-size: 12px;
-    font-family: var(--font-family);
-    transition: 0.3s;
-}
-
-.btn-tables:hover {
-    background-color: #5C6A3D;
-    color: white;
-}
-
-.btn-toggle {
-    flex: 1;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #5C6A3D;
-    background: none;
-    color: #5C6A3D;
-    cursor: pointer;
-    font-size: 12px;
-    font-family: var(--font-family);
-    transition: 0.3s;
-}
-
-.btn-toggle:hover {
-    background-color: #5C6A3D;
-    color: white;
-}
-
-.btn-delete {
-    flex: 1;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #ff6b6b;
-    background: none;
-    color: #ff6b6b;
-    cursor: pointer;
-    font-size: 12px;
-    font-family: var(--font-family);
-    transition: 0.3s;
-}
-
-.btn-delete:hover {
-    background-color: #ff6b6b;
-    color: white;
-}
-
-.btn-new {
-    background-color: var(--primary-button-color);
-    color: var(--primary-color);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: 600;
-    font-family: var(--font-family);
-    transition: 0.3s;
-    white-space: nowrap;
-}
-
-.btn-new:hover {
-    background-color: var(--primary-hover-color);
-}
-
-/* MODAL */
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0,0,0,0.7);
+/* ---------- Panel de mesas ---------- */
+.adm-tables-bar {
     display: flex;
-    justify-content: center;
     align-items: center;
-    z-index: 100;
-    padding: 20px;
-}
-
-.modal {
-    background-color: var(--secondary-color);
-    border-radius: 20px;
-    padding: 30px;
-    width: 100%;
-    max-width: 450px;
-    border: 1px solid #2a2a2a;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.modal-large {
-    max-width: 600px;
-    max-height: 80vh;
-    overflow-y: auto;
-}
-
-.modal-header {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
-}
-
-.modal-header h3 {
-    color: var(--primary-text-color);
-    font-size: 18px;
-}
-
-.modal-body {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.modal-footer {
-    display: flex;
-    gap: 12px;
-}
-
-/* TABLES */
-.tables-modal-header {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 15px;
-}
-
-.tables-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.table-card {
-    background-color: var(--card-color);
-    border-radius: 10px;
-    padding: 15px;
-    border: 1px solid #2a2a2a;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    gap: 16px;
     flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hairline);
 }
 
-.table-code {
-    color: var(--primary-button-color);
-    font-weight: 700;
-    font-size: 16px;
-    min-width: 50px;
+.adm-tables-bar p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
 }
 
-.table-capacity {
-    color: #888;
-    font-size: 13px;
-    flex: 1;
+.adm-table-form {
+    margin-bottom: 24px;
+    padding: 22px 22px 18px;
+    border: 1px solid var(--gold-line);
+    border-radius: 4px;
+    background: var(--card-color);
+    animation: adm-pop 0.45s var(--ease-out) both;
 }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-    .areas-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.adm-table-form .adm-eyebrow { margin-bottom: 16px; }
+
+.adm-table-fields {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
 }
 
-@media (max-width: 768px) {
-    .areas-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-sidebar {
-        display: none;
-    }
-
-    .dashboard-main {
-        margin-left: 0;
-        padding: 20px;
-    }
-
-    .modal-large {
-        max-height: 90vh;
-    }
-
-    .area-actions {
-        flex-direction: column;
-    }
-
-    .area-actions button {
-        width: 100%;
-    }
-
-    .table-card {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .table-card .area-actions {
-        width: 100%;
-    }
+.adm-table-list {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    list-style: none;
 }
 
-@media (max-width: 480px) {
-    .dashboard-header {
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-    }
+.adm-table-list li {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--hairline);
+}
 
-    .modal {
-        padding: 20px;
+.adm-table-list li:first-child { border-top: 1px solid var(--hairline); }
+
+.adm-table-code {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.adm-table-seats {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-variant-numeric: tabular-nums;
+}
+
+.adm-table-seats svg { color: var(--primary-button-color); font-size: 1.1rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+    .adm-areas-grid { grid-template-columns: 1fr; }
+    .adm-area-card { padding: 22px 18px; }
+    .adm-table-fields { grid-template-columns: 1fr; }
+
+    .adm-table-list li {
+        grid-template-columns: 1fr auto;
+        row-gap: 12px;
     }
 }

@@ -125,6 +125,15 @@ const getReservationById = async (req, res) => {
 
 const cancelReservation = async (req, res) => {
     try {
+        const existing = await reservationsModel.getReservationById(req.params.id);
+        if (!existing) {
+            return res.status(404).json({ message: 'Reserva no encontrada' });
+        }
+        const isStaff = req.user.id_rol === 1 || req.user.id_rol === 2;
+        if (!isStaff && existing.user_id !== req.user.id) {
+            return res.status(403).json({ message: 'No autorizado' });
+        }
+
         const reservation = await reservationsModel.cancelReservation(req.params.id);
         if (!reservation) {
             return res.status(404).json({ message: 'Reserva no encontrada' });

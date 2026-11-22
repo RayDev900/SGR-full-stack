@@ -82,6 +82,72 @@ const createUser = async (req, res) => {
     }
 }
 
+/* ---------- Perfil propio ---------- */
+
+const getMe = async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT id, user_name, email, rol_id, activo, foto_url, created_at FROM users WHERE id = $1',
+            [req.user.id]
+        )
+        if (!result.rows[0]) return res.status(404).json({ message: 'User not found' })
+        res.json({ user: result.rows[0] })
+    } catch (error) {
+        console.error('GET ME ERROR:', error)
+        res.status(500).json({ message: 'Error fetching profile' })
+    }
+}
+
+/* ---------- Foto de perfil ---------- */
+
+const canEditUser = (req, res, id) => {
+    if (req.user.id_rol !== 1 && Number(req.user.id) !== id) {
+        res.status(403).json({ message: 'No autorizado' })
+        return false
+    }
+    return true
+}
+
+const uploadPhoto = async (req, res) => {
+    const id = Number(req.params.id)
+    if (!canEditUser(req, res, id)) return
+    if (!req.file) {
+        return res.status(400).json({ message: 'Debes enviar una imagen' })
+    }
+
+    const fotoUrl = req.file.path ||
+        `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`
+
+    try {
+        const result = await pool.query(
+            'UPDATE users SET foto_url = $1 WHERE id = $2 RETURNING id, user_name, foto_url',
+            [fotoUrl, id]
+        )
+        if (!result.rows[0]) return res.status(404).json({ message: 'User not found' })
+        res.json({ user: result.rows[0] })
+    } catch (error) {
+        console.error('UPLOAD PHOTO ERROR:', error)
+        res.status(500).json({ message: 'Error al guardar la foto' })
+    }
+}
+
+const removePhoto = async (req, res) => {
+    const id = Number(req.params.id)
+    if (!canEditUser(req, res, id)) return
+
+    try {
+        const result = await pool.query(
+            'UPDATE users SET foto_url = NULL WHERE id = $1 RETURNING id, user_name, foto_url',
+            [id]
+        )
+        if (!result.rows[0]) return res.status(404).json({ message: 'User not found' })
+        res.json({ user: result.rows[0] })
+    } catch (error) {
+        console.error('REMOVE PHOTO ERROR:', error)
+        res.status(500).json({ message: 'Error al eliminar la foto' })
+    }
+}
+
 export default {
     getAllUsers,
     getUserById,
@@ -89,5 +155,8 @@ export default {
     updateUserRole,
     getUserReservations,
     getAllRoles,
-    createUser
+    createUser,
+    getMe,
+    uploadPhoto,
+    removePhoto
 }

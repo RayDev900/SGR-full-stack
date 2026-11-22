@@ -27,3 +27,17 @@ export const getRol = () => {
     const decoded = decodeToken(token)
     return decoded?.id_rol
 }
+
+export const getUserId = () => {
+    const token = localStorage.getItem('token')
+    if (!token) return null
+    const decoded = decodeToken(token)
+    return decoded?.id
+}
+
+export const getUserName = () => {
+    const token = localStorage.getItem('token')
+    if (!token) return null
+    const decoded = decodeToken(token)
+    return decoded?.user_name || null
+}

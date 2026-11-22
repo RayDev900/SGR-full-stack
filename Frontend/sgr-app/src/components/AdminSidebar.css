@@ -1,0 +1,140 @@
+/* Sidebar compartido por las páginas de administración.
+   Las variables (--hairline, --primary-button-color, --ease-out, ...) se heredan
+   de .dashboard-screen en dashboard.css. */
+
+.dashboard-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 36px 20px 28px;
+    border-right: 1px solid var(--hairline);
+    background: var(--secondary-color);
+}
+
+.sidebar-title {
+    margin: 0 0 48px 12px;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+.sidebar-title .accent {
+    color: var(--primary-button-color);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.sidebar-btn,
+.sidebar-logout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
+}
+
+.sidebar-btn svg,
+.sidebar-logout svg {
+    flex-shrink: 0;
+    font-size: 1.35rem;
+}
+
+.sidebar-btn:hover {
+    color: var(--primary-text-color);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Indicador dorado de la página activa */
+.sidebar-btn::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--primary-button-color);
+    transform: scaleY(0);
+    transition: transform 0.4s var(--ease-out);
+}
+
+.sidebar-btn.active {
+    color: var(--primary-button-color);
+    background: rgba(229, 201, 139, 0.07);
+    cursor: default;
+}
+
+.sidebar-btn.active::before {
+    transform: scaleY(1);
+}
+
+.sidebar-logout {
+    margin-top: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+    border-radius: 0;
+}
+
+.sidebar-logout:hover {
+    color: var(--error-color);
+}
+
+.sidebar-btn:focus-visible,
+.sidebar-logout:focus-visible {
+    outline: 2px solid var(--primary-button-color);
+    outline-offset: 2px;
+}
+
+/* En pantallas pequeñas la barra lateral pasa a ser una barra superior */
+@media (max-width: 900px) {
+    .dashboard-sidebar {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        height: auto;
+        padding: 12px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        z-index: 10;
+    }
+
+    .sidebar-title { margin: 0 8px 0 0; font-size: 1.6rem; }
+
+    .sidebar-nav {
+        flex-direction: row;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .sidebar-btn { width: auto; padding: 11px 12px; }
+    .sidebar-btn::before { top: auto; left: 12px; right: 12px; bottom: 0; width: auto; height: 2px; transform: scaleX(0); }
+    .sidebar-btn.active::before { transform: scaleX(1); }
+
+    .sidebar-btn .label,
+    .sidebar-logout .label { display: none; }
+
+    .sidebar-logout {
+        width: auto;
+        margin: 0;
+        padding: 11px 12px;
+        border-top: none;
+    }
+}

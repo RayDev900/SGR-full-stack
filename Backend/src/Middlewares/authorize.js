@@ -1,38 +1,27 @@
-import pool from "../Config/db.js";
+// Control de acceso por rol usando el id_rol firmado en el JWT.
+// Roles: 1 = admin, 2 = employee, 3 = user.
 
+const ROLE_IDS = {
+    admin: 1,
+    employee: 2,
+    user: 3,
+}
 
-const authorize = (permissions) => {
-    const requiredPermissions = Array.isArray(permissions)
-    ? permissions
-    : [permissions];
-    return async (req, res, next) => {
-        try{
-            const user = req.user;
-            if(!user){
-                return res.status(401).json({
-                    mensaje : "no autenticado"
-                })
-            }
-        const rolResult = await pool.query('SELECT * FROM Roles WHERE id = $1', [user.id]);
-        const rolID = rolResult.rows[0]?.id_rol;
-        if(!rolID){
-            return res.status(403).json({mensaje : "rol no encontrado"})
+const authorize = (...roles) => {
+    const allowed = roles.map((role) =>
+        typeof role === 'number' ? role : ROLE_IDS[role]
+    ).filter(Boolean)
+
+    return (req, res, next) => {
+        if (!req.user) {
+            return res.status(401).json({ message: 'No autenticado' })
         }
-        const permissionsResult = await pool.query(`SELECT 1 FROM permisos_rol rp JOIN "Permisos" p ON rp.permiso_id = p.id WHERE rp.rol_id = $1 AND p.permiso_name = $2;`, [rolID, requiredPermissions])
-        if(permissionsResult.rowCount === 0){
-            return res.status(403).json({
-                mensaje : "no autorizado"
-            })
+        if (!allowed.includes(req.user.id_rol)) {
+            return res.status(403).json({ message: 'No autorizado' })
         }
         next()
-        }
-        catch(error){
-            console.error("Error en autorización:", error);
-            return res.status(500).json({
-                mensaje : "error en el servidor"
-            })
-        }
     }
 }
 
+export { ROLE_IDS }
 export default authorize

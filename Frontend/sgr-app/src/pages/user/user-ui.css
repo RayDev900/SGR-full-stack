@@ -1,0 +1,176 @@
+/* Base visual del módulo de usuario.
+   Reutiliza .panel, .stat-card, .res-status, .filter-btn y .empty-state de dashboard.css,
+   manteniendo la identidad de marca: verde oscuro, dorado y serif display. */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+@import '../admin/dashboard.css';
+
+.user-screen {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --gold-line: rgba(229, 201, 139, 0.18);
+    --hairline: rgba(255, 255, 255, 0.07);
+    --error-color: #e08a7a;
+    --success-color: #9bbf8a;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    min-height: 100vh;
+    background: var(--primary-color);
+    color: var(--primary-text-color);
+    font-family: var(--font-family);
+}
+
+/* ---------- Barra superior ---------- */
+.user-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 52px;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--secondary-color);
+}
+
+.user-brand {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.user-brand .accent { color: var(--primary-button-color); }
+
+.user-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ---------- Contenido ---------- */
+.user-main {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 52px 72px;
+}
+
+.user-eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--primary-button-color);
+}
+
+.user-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+.user-subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.user-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Avatar ---------- */
+.user-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 12px 5px 5px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease-out);
+}
+
+.user-identity:hover { border-color: var(--gold-line); }
+
+.user-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background: var(--card-color);
+    color: var(--primary-button-color);
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1;
+    object-fit: cover;
+}
+
+.user-avatar-sm { width: 32px; height: 32px; font-size: 0.8rem; }
+.user-avatar-lg { width: 64px; height: 64px; font-size: 1.8rem; }
+.user-avatar-preview { width: 96px; height: 96px; font-size: 2.4rem; margin: 0 auto 24px; }
+
+.user-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.user-profile-heading .link-btn { margin-top: 10px; }
+
+.user-photo-picker .adm-field input[type='file'] {
+    padding: 11px 14px;
+    cursor: pointer;
+}
+
+.user-photo-picker .adm-field input[type='file']::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 12px;
+    border: 1px solid var(--gold-line);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--primary-button-color);
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+/* Los campos del kit admin también aplican al módulo de usuario */
+.adm-field select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--gold-line);
+    border-radius: 2px;
+    outline: none;
+    background: var(--primary-color);
+    color: var(--primary-text-color);
+    font-family: inherit;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: border-color 0.35s var(--ease-out);
+}
+
+.adm-field select:hover { border-color: rgba(229, 201, 139, 0.5); }
+.adm-field select:focus { border-color: var(--primary-button-color); }
+.adm-field select option { background: var(--card-color); }
+
+@media (max-width: 900px) {
+    .user-topbar { padding: 14px 20px; }
+    .user-main { padding: 32px 20px 56px; }
+}
+
+@media (max-width: 560px) {
+    .user-brand { font-size: 1.5rem; }
+    .user-topbar-actions .adm-btn { padding: 11px 16px; }
+    .user-identity span:last-child { display: none; }
+    .user-profile-heading { align-items: flex-start; gap: 12px; }
+    .user-avatar-lg { width: 48px; height: 48px; font-size: 1.3rem; }
+}

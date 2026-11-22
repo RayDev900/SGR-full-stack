@@ -1,43 +1,95 @@
-import express from "express";
-import router from "./src/Modules/auth/auth.routes.js";
-import reservationsRouter from "./src/Modules/reservations/reservations.routes.js";
-import statsRouter from "./src/Modules/stats/stats.routes.js";
-import areasRouter from "./src/Modules/areas/areas.routes.js";
-import tablesRouter from "./src/Modules/tables/tables.routes.js";
-import usersRouter from "./src/Modules/users/users.routes.js";
-import cors from "cors";
+import express from 'express'
+import cors from 'cors'
+import pool from './src/Config/db.js'
+import authRouter from './src/Modules/auth/auth.routes.js'
+import reservationsRouter from './src/Modules/reservations/reservations.routes.js'
+import statsRouter from './src/Modules/stats/stats.routes.js'
+import areasRouter from './src/Modules/areas/areas.routes.js'
+import tablesRouter from './src/Modules/tables/tables.routes.js'
+import usersRouter from './src/Modules/users/users.routes.js'
 
-const app = express();
+const app = express()
+app.set('trust proxy', 1)
+
+const isLocalOrigin = (origin) =>
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+
+const extraOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean)
 
 const corsOptions = {
     origin: (origin, callback) => {
-        if (!origin || origin.endsWith('.vercel.app')) {
-            callback(null, true);
-        } else {
-            callback(new Error("Bloqueado por CORS"));
+        // Requests without Origin (server-to-server, health checks) are allowed.
+        if (
+            !origin ||
+            isLocalOrigin(origin) ||
+            origin.endsWith('.vercel.app') ||
+            extraOrigins.includes(origin)
+        ) {
+            return callback(null, true)
         }
+        return callback(new Error('Bloqueado por CORS'))
     },
-    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
-};
+}
 
-app.use(cors(corsOptions));
-app.use(express.json());
+app.use(cors(corsOptions))
+app.use(express.json({ limit: '100kb' }))
 
-app.get("/test", (req, res) => {
-    res.send("API funcionando 🚀");
-});
+app.get('/health', async (_req, res) => {
+    try {
+        await pool.query('SELECT 1')
+        res.status(200).json({ status: 'ok', db: 'connected' })
+    } catch (error) {
+        res.status(503).json({ status: 'error', db: 'disconnected' })
+    }
+})
 
-app.use("/auth", router);
-app.use("/reservations", reservationsRouter);
-app.use("/stats", statsRouter);
-app.use("/areas", areasRouter);
-app.use("/tables", tablesRouter);
-app.use("/users", usersRouter);
+app.get('/test', (_req, res) => res.send('API funcionando 🚀'))
 
-const PORT = process.env.PORT || 10000;
+app.use('/auth', authRouter)
+app.use('/reservations', reservationsRouter)
+app.use('/stats', statsRouter)
+app.use('/areas', areasRouter)
+app.use('/tables', tablesRouter)
+app.use('/users', usersRouter)
 
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en puerto ${PORT}`);
-});
+app.use((_req, res) => {
+    res.status(404).json({ message: 'Endpoint not found' })
+})
+
+app.use((error, _req, res, _next) => {
+    if (error.code === 'LIMIT_FILE_SIZE') {
+        return res.status(400).json({ message: 'La imagen debe pesar menos de 2 MB' })
+    }
+    if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
+        return res.status(400).json({ message: 'JSON inválido' })
+    }
+    console.error('ERROR:', error.message)
+    const status = error.status || 500
+    res.status(status).json({
+        message: status === 500 ? 'Error interno del servidor' : error.message,
+    })
+})
+
+const PORT = Number(process.env.PORT) || 10000
+const server = app.listen(PORT, () => {
+    console.log(`Servidor corriendo en puerto ${PORT}`)
+})
+
+const shutdown = async (signal) => {
+    console.log(`${signal} recibido, cerrando servidor...`)
+    server.close(async () => {
+        await pool.end()
+        process.exit(0)
+    })
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'))
+process.on('SIGINT', () => shutdown('SIGINT'))
+
+export default app

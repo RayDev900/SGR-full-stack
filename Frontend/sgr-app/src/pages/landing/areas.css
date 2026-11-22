@@ -1,94 +1,375 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* Nota: quita el reset global `*{...}` de este archivo y déjalo en tu index.css */
 
 .section-areas {
-    padding: 60px 20px;
-    background-color: var(--secondary-color);
-    color: white;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --gold-line: rgba(229, 201, 139, 0.3);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --gap: 24px;
+
+    padding: 120px 9% 130px;
+    background: var(--primary-color);
+    color: var(--primary-text-color);
+    font-family: var(--font-family);
+    overflow: hidden;
 }
 
-.area-header h2 {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 40px;
-}
-
-.area-slider {
-    position: relative;
-    display: flex;
-    align-items: center;
-    max-width: 1250px;
+.areas-inner {
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 0 60px;
 }
 
-.area-cards {
+/* ---------- Encabezado ---------- */
+.area-header {
     display: flex;
-    gap: 25px;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-    width: 100%;
-    padding: 20px 0;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 56px;
 }
 
-.area-cards > div {
-    flex: 0 0 calc((100% / 3) - (50px / 3));
+.area-heading h2 {
+    margin-bottom: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 4.6vw, 4rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+
+.title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+}
+
+.title-mask > span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 1.2s 0.2s var(--ease-out);
+}
+
+.area-heading p {
+    max-width: 44ch;
+    font-size: var(--text-size, 16px);
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 1s 0.6s var(--ease-out), transform 1s 0.6s var(--ease-out);
+}
+
+/* ---------- Flechas ---------- */
+.area-controls {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 1s 0.9s;
 }
 
 .arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: white;
-    border: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--gold-line);
     border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: transparent;
+    color: var(--primary-button-color);
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    z-index: 20;
-    transition: all 0.3s ease;
+    transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.35s;
 }
 
-.arrow.left { left: 0; }
-.arrow.right { right: 0; }
+.arrow:hover:not(:disabled) {
+    background: var(--primary-button-color);
+    border-color: var(--primary-button-color);
+    color: var(--primary-color);
+}
 
-.arrow:hover {
-    background: #f0f0f0;
-    transform: translateY(-50%) scale(1.1);
+.arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.arrow:focus-visible,
+.area-book:focus-visible,
+.area-details:focus-visible {
+    outline: 2px solid var(--primary-button-color);
+    outline-offset: 3px;
+}
+
+/* ---------- Slider ---------- */
+.area-cards {
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.area-cards::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------- Tarjeta ---------- */
+.area-card {
+    position: relative;
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+    aspect-ratio: 3 / 4.2;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--card-color);
+    scroll-snap-align: start;
+    opacity: 0;
+    transform: translateX(48px);
+    transition:
+        opacity 1s calc(0.7s + var(--i) * 0.12s) var(--ease-out),
+        transform 1s calc(0.7s + var(--i) * 0.12s) var(--ease-out);
+}
+
+.area-media,
+.area-shade {
+    position: absolute;
+    inset: 0;
+}
+
+.area-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s var(--ease-out);
+}
+
+.area-card:hover .area-media img,
+.area-card:focus-within .area-media img {
+    transform: scale(1.07);
+}
+
+.area-shade {
+    background: linear-gradient(to top, rgba(15, 17, 14, 0.95) 0%, rgba(15, 17, 14, 0.55) 40%, transparent 70%);
+    transition: background-color 0.6s;
+}
+
+.area-card:hover .area-shade,
+.area-card:focus-within .area-shade {
+    background: linear-gradient(to top, rgba(15, 17, 14, 0.97) 0%, rgba(15, 17, 14, 0.8) 55%, rgba(15, 17, 14, 0.15) 100%);
+}
+
+/* Línea dorada inferior que se dibuja en hover */
+.area-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--primary-button-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s var(--ease-out);
+}
+
+.area-card:hover::after,
+.area-card:focus-within::after {
+    transform: scaleX(1);
+}
+
+.area-body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 32px 28px 30px;
+}
+
+.area-body h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* Contenido que se despliega suavemente (sin saltos de altura) */
+.area-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.7s var(--ease-out), opacity 0.6s var(--ease-out);
+}
+
+.area-reveal-inner {
+    overflow: hidden;
+}
+
+.area-card:hover .area-reveal,
+.area-card:focus-within .area-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.area-reveal p {
+    margin: 14px 0 22px;
+    max-width: 32ch;
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.area-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Botones de la tarjeta ---------- */
+.area-book {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 13px 28px;
+    border: 1px solid var(--primary-button-color);
+    border-radius: 2px;
+    background: var(--primary-button-color);
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.area-book span {
+    position: relative;
+    z-index: 1;
+}
+
+.area-book::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--primary-hover-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.area-book:hover::before,
+.area-book:focus-visible::before {
+    transform: scaleX(1);
+}
+
+/* "More details" como enlace discreto con subrayado que se dibuja */
+.area-details {
+    position: relative;
+    padding: 4px 0;
+    border: none;
+    background: none;
+    color: var(--primary-text-color);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.area-details::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--primary-button-color);
+    transform: scaleX(0.3);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.area-details:hover::after,
+.area-details:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* ---------- Progreso ---------- */
+.area-progress {
+    height: 1px;
+    margin-top: 40px;
+    background: var(--gold-line);
+    opacity: 0;
+    transition: opacity 1s 1.2s;
+}
+
+.area-progress span {
+    display: block;
+    height: 100%;
+    background: var(--primary-button-color);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+}
+
+/* ---------- Estado visible (IntersectionObserver) ---------- */
+.is-visible .title-mask > span { transform: translateY(0); }
+.is-visible .area-heading p    { opacity: 1; transform: none; }
+.is-visible .area-controls     { opacity: 1; }
+.is-visible .area-progress     { opacity: 1; }
+.is-visible .area-card         { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1050px) {
+    .area-card { flex-basis: calc((100% - var(--gap)) / 2); }
 }
 
 @media (max-width: 768px) {
-    .area-slider {
-        padding: 0;
+    .section-areas { padding: 90px 0 100px; }
+
+    .areas-inner { max-width: none; }
+
+    .area-header {
+        padding: 0 6%;
+        margin-bottom: 40px;
     }
 
-    .arrow {
-        display: none;
-    }
+    .area-controls { display: none; }
 
     .area-cards {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 15px;
-        padding: 20px 20px;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
+        --gap: 16px;
+        padding: 0 6%;
+        scroll-padding: 0 6%;
     }
 
-    .area-cards::-webkit-scrollbar {
-        display: none;
+    .area-card { flex-basis: 78vw; }
+
+    .area-progress {
+        margin: 32px 6% 0;
+    }
+}
+
+/* En pantallas táctiles no hay hover: el contenido queda siempre visible */
+@media (hover: none) {
+    .area-reveal {
+        grid-template-rows: 1fr;
+        opacity: 1;
     }
 
-    .area-cards > div {
-        flex: 0 0 75vw;
-        scroll-snap-align: center;
+    .area-shade {
+        background: linear-gradient(to top, rgba(15, 17, 14, 0.97) 0%, rgba(15, 17, 14, 0.8) 50%, transparent 85%);
     }
+}
+
+/* ---------- Sin movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .section-areas *,
+    .section-areas *::before,
+    .section-areas *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .title-mask > span { transform: none; }
+    .area-heading p, .area-controls, .area-progress, .area-card { opacity: 1; transform: none; }
 }

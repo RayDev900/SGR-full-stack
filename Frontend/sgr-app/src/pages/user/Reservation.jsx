@@ -1,188 +1,278 @@
 import { useState, useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { createReservation, getAvailableSlots } from '../../api/reservationsApi'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import {
+    PiArrowLeftLight,
+    PiCalendarBlankLight,
+    PiMapPinLight,
+    PiClockLight,
+    PiUsersLight,
+    PiCheckLight,
+} from 'react-icons/pi'
+import { Toast, useToast } from '../../components/AdminUI'
+import { createReservation, getAvailableSlots, getAreas } from '../../api/reservationsApi'
+import './user-ui.css'
 import './reservation.css'
+
+const NETWORK_ERROR = 'We could not reach the server. Please try again.'
+
+const formatTime = (t) => {
+    if (!t) return '—'
+    const [h, m] = t.split(':').map(Number)
+    return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`
+}
+
+const parseDate = (value) =>
+    new Date(String(value).includes('T') ? value : `${value}T00:00:00Z`)
+
+const formatLongDate = (iso) =>
+    parseDate(iso).toLocaleDateString('en-US', {
+        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+    })
 
 const Reservation = () => {
     const { state } = useLocation()
     const navigate = useNavigate()
+    const { toast, notify } = useToast()
 
     const [clientData, setClientData] = useState({ nombre_cliente: '', contacto_cliente: '' })
     const [slots, setSlots] = useState([])
     const [selectedSlot, setSelectedSlot] = useState(null)
+    const [areas, setAreas] = useState([])
+    const [saving, setSaving] = useState(false)
+    const [error, setError] = useState('')
 
-    if (!state) { navigate('/'); return null }
+    useEffect(() => {
+        if (!state) return
+
+        getAreas()
+            .then((res) => res.json())
+            .then((data) => setAreas(data.areas || []))
+            .catch((err) => console.error(err))
+
+        if (state.disponible) return
+
+        getAvailableSlots(state.area_id, state.fecha)
+            .then((res) => res.json())
+            .then((data) => setSlots(data.slots || []))
+            .catch((err) => {
+                console.error(err)
+                notify(NETWORK_ERROR, 'error')
+            })
+    }, [state, notify])
+
+    if (!state) return <Navigate to="/" replace />
 
     const { fecha, hora_inicio, hora_fin, area_id, cantidad_personas, disponible } = state
-
-    const date = new Date(fecha + 'T00:00:00')
-    const year = date.getFullYear()
-    const month = date.getMonth()
-    const day = date.getDate()
-    const monthName = date.toLocaleString('es-ES', { month: 'long' })
-    const firstDay = new Date(year, month, 1).getDay()
-    const daysInMonth = new Date(year, month + 1, 0).getDate()
-
-useEffect(() => {
-    if (!disponible) {
-        const fetchSlots = async () => {
-            try {
-                const response = await getAvailableSlots(area_id, fecha)
-                console.log("Status slots:", response.status) 
-                const data = await response.json()
-                console.log("Slots data:", data)  
-                setSlots(data.slots || [])
-            } catch (error) {
-                console.error(error)
-            }
-        }
-        fetchSlots()
-    }
-}, [disponible])
+    const date = parseDate(fecha)
+    const year = date.getUTCFullYear()
+    const month = date.getUTCMonth()
+    const day = date.getUTCDate()
+    const monthName = date.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' })
+    const firstDay = new Date(Date.UTC(year, month, 1)).getUTCDay()
+    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+    const areaName = areas.find((a) => String(a.id) === String(area_id))?.area_name || `Area #${area_id}`
 
     const handleChange = (e) => {
+        setError('')
         setClientData({ ...clientData, [e.target.name]: e.target.value })
     }
 
     const handleConfirm = async () => {
-        const horaInicio = disponible ? hora_inicio : selectedSlot?.hora_inicio
-        const horaFin = disponible ? hora_fin : selectedSlot?.hora_fin
-
         if (!disponible && !selectedSlot) {
-            alert('Please select an available time slot')
+            notify('Please choose an available time first.', 'error')
             return
         }
+        if (saving) return
 
+        setSaving(true)
+        setError('')
         try {
             const response = await createReservation({
-                area_id, fecha,
-                hora_inicio: horaInicio,
-                hora_fin: horaFin,
+                area_id,
+                fecha,
+                hora_inicio: disponible ? hora_inicio : selectedSlot.hora_inicio,
+                hora_fin: disponible ? hora_fin : selectedSlot.hora_fin,
                 cantidad_personas,
                 nombre_cliente: clientData.nombre_cliente,
-                contacto_cliente: clientData.contacto_cliente
+                contacto_cliente: clientData.contacto_cliente,
             })
-            const data = await response.json()
+            const data = await response.json().catch(() => ({}))
             if (response.ok) {
-                alert('Booking confirmed!')
                 navigate('/profile')
             } else {
-                alert(data.message || 'Error confirming booking')
+                const message = data.message || 'Could not confirm the reservation.'
+                setError(message)
+                notify(message, 'error')
             }
-        } catch (error) {
-            console.error(error)
+        } catch (err) {
+            console.error(err)
+            setError(NETWORK_ERROR)
+            notify(NETWORK_ERROR, 'error')
+        } finally {
+            setSaving(false)
         }
     }
 
+    const summary = [
+        { icon: PiCalendarBlankLight, label: 'Date', value: formatLongDate(fecha) },
+        { icon: PiMapPinLight, label: 'Area', value: areaName },
+        { icon: PiUsersLight, label: 'Guests', value: `${cantidad_personas} ${cantidad_personas === 1 ? 'guest' : 'guests'}` },
+    ]
+
     return (
-        <div className="reservation-screen">
-            <div className="reservation-container">
-                <div className="reservation-calendar">
-                    <h3 className="calendar-month">
-                        {monthName.charAt(0).toUpperCase() + monthName.slice(1)} {year}
-                    </h3>
-                    <div className="calendar-grid">
-                        {['Son', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => (
-                            <div key={d} className="calendar-weekday">{d}</div>
-                        ))}
-                        {Array(firstDay).fill(null).map((_, i) => (
-                            <div key={`empty-${i}`} className="calendar-day empty" />
-                        ))}
-                        {Array(daysInMonth).fill(null).map((_, i) => (
-                            <div key={i + 1} className={`calendar-day ${i + 1 === day ? 'selected' : ''}`}>
-                                {i + 1}
-                            </div>
-                        ))}
+        <div className="user-screen">
+            <header className="user-topbar">
+                <div className="user-brand"><span className="accent">B</span>risto</div>
+                <div className="user-topbar-actions">
+                    <button type="button" className="adm-btn adm-btn-ghost" onClick={() => navigate(-1)}>
+                        <span><PiArrowLeftLight aria-hidden="true" /> Back</span>
+                    </button>
+                </div>
+            </header>
+
+            <main className="user-main reservation-main">
+                <header className="dashboard-header">
+                    <div>
+                        <p className="user-eyebrow">Final step</p>
+                        <h1 className="user-title">Confirm your table</h1>
+                        <p className="user-subtitle">
+                            {disponible
+                                ? 'Your time is available. Add your details to finish.'
+                                : 'That time is taken. Pick another slot below.'}
+                        </p>
                     </div>
-                    {disponible ? (
-                        <div className="calendar-time">
-                            <div className="time-block">
-                                <span className="time-label">Start</span>
-                                <span className="time-value">{hora_inicio}</span>
-                            </div>
-                            <div className="time-divider">→</div>
-                            <div className="time-block">
-                                <span className="time-label">End</span>
-                                <span className="time-value">{hora_fin}</span>
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="slots-container">
-                            <p className="slots-title">🔴 Busy Schedule — Choose another:</p>
-                            <div className="slots-grid">
-                                {slots.map((slot, i) => (
-                                    <button
-                                        key={i}
-                                        className={`slot-btn ${slot.disponible ? 'slot-available' : 'slot-occupied'} 
-                                                    ${selectedSlot?.hora_inicio === slot.hora_inicio ? 'slot-selected' : ''}`}
-                                        onClick={() => slot.disponible && setSelectedSlot(slot)}
-                                        disabled={!slot.disponible}
+                    <p className="dashboard-date">{formatLongDate(fecha)}</p>
+                </header>
+
+                <div className="reservation-layout">
+                    {/* ---------- Selección ---------- */}
+                    <section className="panel reservation-details">
+                        <p className="adm-eyebrow">Your selection</p>
+                        <div className="user-calendar">
+                            <h3 className="user-calendar-month">{monthName} {year}</h3>
+                            <div className="user-calendar-grid">
+                                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
+                                    <span key={d} className="user-calendar-weekday">{d}</span>
+                                ))}
+                                {Array(firstDay).fill(null).map((_, i) => (
+                                    <span key={`empty-${i}`} />
+                                ))}
+                                {Array(daysInMonth).fill(null).map((_, i) => (
+                                    <span
+                                        key={i + 1}
+                                        className={`user-calendar-day${i + 1 === day ? ' is-selected' : ''}`}
                                     >
-                                        {slot.hora_inicio}
-                                    </button>
+                                        {i + 1}
+                                    </span>
                                 ))}
                             </div>
                         </div>
-                    )}
-                </div>
-                <div className="reservation-summary">
-                    <h2 className="summary-title">
-                        {disponible ? 'Confirm Reservation' : '¡Busy Schedule!'}
-                    </h2>
 
-                    <div className="summary-item">
-                        <span className="summary-label">📅 Date</span>
-                        <span className="summary-value">{fecha}</span>
-                    </div>
-                    <div className="summary-item">
-                        <span className="summary-label">👥 People</span>
-                        <span className="summary-value">{cantidad_personas}</span>
-                    </div>
-                    <div className="summary-item">
-                        <span className="summary-label">📍 Area</span>
-                        <span className="summary-value">#{area_id}</span>
-                    </div>
-                    {!disponible && selectedSlot && (
-                        <div className="summary-item">
-                            <span className="summary-label">🕐 new schedule</span>
-                            <span className="summary-value">{selectedSlot.hora_inicio} → {selectedSlot.hora_fin}</span>
+                        {disponible ? (
+                            <div className="user-time-block">
+                                <div>
+                                    <span className="user-time-label">From</span>
+                                    <strong>{formatTime(hora_inicio)}</strong>
+                                </div>
+                                <PiArrowLeftLight className="user-time-arrow" aria-hidden="true" />
+                                <div>
+                                    <span className="user-time-label">To</span>
+                                    <strong>{formatTime(hora_fin)}</strong>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="user-slots">
+                                <p className="user-slots-title">Available times</p>
+                                <div className="user-slots-grid">
+                                    {slots.map((slot) => (
+                                        <button
+                                            key={slot.hora_inicio}
+                                            type="button"
+                                            className={`slot-btn${slot.disponible ? ' is-available' : ' is-occupied'}${selectedSlot?.hora_inicio === slot.hora_inicio ? ' is-selected' : ''}`}
+                                            disabled={!slot.disponible}
+                                            aria-pressed={selectedSlot?.hora_inicio === slot.hora_inicio}
+                                            onClick={() => slot.disponible && setSelectedSlot(slot)}
+                                        >
+                                            {formatTime(slot.hora_inicio)}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </section>
+
+                    {/* ---------- Confirmación ---------- */}
+                    <section className="panel reservation-summary-panel">
+                        <p className="adm-eyebrow">Almost done</p>
+                        <h2 className="panel-title">
+                            {disponible ? 'Confirm reservation' : 'Select a new time'}
+                        </h2>
+
+                        <dl className="user-summary-list">
+                            {summary.map((item) => (
+                                <div key={item.label}>
+                                    <dt><item.icon aria-hidden="true" /> {item.label}</dt>
+                                    <dd>{item.value}</dd>
+                                </div>
+                            ))}
+                            {!disponible && selectedSlot && (
+                                <div>
+                                    <dt><PiClockLight aria-hidden="true" /> New time</dt>
+                                    <dd>{formatTime(selectedSlot.hora_inicio)} – {formatTime(selectedSlot.hora_fin)}</dd>
+                                </div>
+                            )}
+                        </dl>
+
+                        <div className="user-reservation-fields">
+                            <div className="adm-field">
+                                <label htmlFor="client-name">Your name</label>
+                                <input
+                                    id="client-name"
+                                    type="text"
+                                    name="nombre_cliente"
+                                    placeholder="Full name"
+                                    value={clientData.nombre_cliente}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+                            <div className="adm-field">
+                                <label htmlFor="client-contact">Phone or email</label>
+                                <input
+                                    id="client-contact"
+                                    type="text"
+                                    name="contacto_cliente"
+                                    placeholder="you@example.com"
+                                    value={clientData.contacto_cliente}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
                         </div>
-                    )}
 
-                    <div className="summary-inputs">
-                        <input
-                            type="text"
-                            name="nombre_cliente"
-                            placeholder="Your name"
-                            value={clientData.nombre_cliente}
-                            onChange={handleChange}
-                            className="summary-input"
-                            required
-                        />
-                        <input
-                            type="text"
-                            name="contacto_cliente"
-                            placeholder="Phone or email"
-                            value={clientData.contacto_cliente}
-                            onChange={handleChange}
-                            className="summary-input"
-                            required
-                        />
-                    </div>
+                        {error && <p className="adm-form-error" role="alert">{error}</p>}
 
-                    <div className="summary-buttons">
-                        <button className="btn-back" onClick={() => navigate(-1)}>Back</button>
-                        <button 
-                            className="btn-confirm" 
-                            onClick={handleConfirm}
-                            disabled={!disponible && !selectedSlot}
-                        >
-                            Confirm Reservation
-                        </button>
-                    </div>
+                        <div className="adm-dialog-actions">
+                            <button type="button" className="adm-btn adm-btn-ghost" onClick={() => navigate(-1)}>
+                                Back
+                            </button>
+                            <button
+                                type="button"
+                                className="adm-btn"
+                                onClick={handleConfirm}
+                                disabled={saving || (!disponible && !selectedSlot)}
+                            >
+                                <span>
+                                    {saving && <i className="adm-spinner" aria-hidden="true" />}
+                                    <PiCheckLight aria-hidden="true" /> Confirm reservation
+                                </span>
+                            </button>
+                        </div>
+                    </section>
                 </div>
+            </main>
 
-            </div>
+            <Toast toast={toast} />
         </div>
     )
 }

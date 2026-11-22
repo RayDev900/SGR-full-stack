@@ -1,37 +1,62 @@
 import pool from '../../Config/db.js'
 
-const checkAvailability = async (area_id, fecha, cantidad_personas ,hora_inicio, hora_fin) => {
+const checkAvailability = async (area_id, fecha, cantidad_personas, hora_inicio, hora_fin) => {
+    // Usa exactamente el mismo criterio que findAvailableMesa: una mesa libre
+    // con capacidad suficiente en el área solicitada.
     const query = `
-    SELECT * FROM reservations
-    WHERE area_id = $1
-        AND fecha = $2
-        AND cantidad_personas = $3
-        AND hora_inicio < $4
-        AND hora_fin > $5
-        AND status != 'cancelled'
+    SELECT 1
+    FROM mesas m
+    WHERE m.area_id = $1
+        AND m.mesa_capacidad >= $3
+        AND m.disponible = true
+        AND m.activo = true
+        AND NOT EXISTS (
+            SELECT 1 FROM reservations r
+            WHERE r.mesa_id = m.id
+                AND r.fecha = $2
+                AND r.hora_inicio < $5
+                AND r.hora_fin > $4
+                AND r.status != 'cancelled'
+        )
+    LIMIT 1
     `;
     const { rows } = await pool.query(query, [area_id, fecha, cantidad_personas, hora_inicio, hora_fin]);
-    return rows.length === 0;
+    return rows.length > 0;
 };
 
 const createReservation = async (data) => {
     const { user_id, area_id, nombre_cliente, contacto_cliente, fecha, hora_inicio, hora_fin, cantidad_personas } = data;
-    const mesa = await findAvailableMesa(area_id, cantidad_personas, fecha, hora_inicio, hora_fin);
+    const client = await pool.connect();
 
-    if (!mesa) throw new Error('No available mesas for the selected criteria');
+    try {
+        await client.query('BEGIN');
+        const mesa = await findAvailableMesa(area_id, cantidad_personas, fecha, hora_inicio, hora_fin, client);
+        if (!mesa) {
+            await client.query('ROLLBACK');
+            throw new Error('No available mesas for the selected criteria');
+        }
 
-    const query = `
-        INSERT INTO reservations (user_id, area_id, mesa_id, fecha, hora_inicio, hora_fin, cantidad_personas,   nombre_cliente, contacto_cliente, status)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending')
-        RETURNING *
-    `;
-    const { rows } = await pool.query(query, [
-        user_id, area_id, mesa.id, fecha, hora_inicio, hora_fin, cantidad_personas, nombre_cliente, contacto_cliente
-    ]);
-    return rows[0];
+        const query = `
+            INSERT INTO reservations (user_id, area_id, mesa_id, fecha, hora_inicio, hora_fin,
+                                      cantidad_personas, nombre_cliente, contacto_cliente, status)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending')
+            RETURNING *
+        `;
+        const { rows } = await client.query(query, [
+            user_id, area_id, mesa.id, fecha, hora_inicio, hora_fin,
+            cantidad_personas, nombre_cliente, contacto_cliente
+        ]);
+        await client.query('COMMIT');
+        return rows[0];
+    } catch (error) {
+        await client.query('ROLLBACK').catch(() => {});
+        throw error;
+    } finally {
+        client.release();
+    }
 };
 
-const findAvailableMesa = async (area_id, cantidad_personas, fecha, hora_inicio, hora_fin) => {
+const findAvailableMesa = async (area_id, cantidad_personas, fecha, hora_inicio, hora_fin, client = pool) => {
     const query = `
     SELECT m.id FROM mesas m
     WHERE m.area_id = $1
@@ -48,10 +73,9 @@ const findAvailableMesa = async (area_id, cantidad_personas, fecha, hora_inicio,
         )
     ORDER BY m.mesa_capacidad ASC
     LIMIT 1
+    FOR UPDATE SKIP LOCKED
     `;
-    const { rows } = await pool.query(query, [area_id, cantidad_personas, fecha, hora_inicio, hora_fin]);
-    console.log('Buscando mesa con:', { area_id, cantidad_personas, fecha, hora_inicio, hora_fin });
-    console.log('Mesas encontradas:', rows);
+    const { rows } = await client.query(query, [area_id, cantidad_personas, fecha, hora_inicio, hora_fin]);
     return rows[0];
 };
 
@@ -109,12 +133,6 @@ const getMyReservations = async (user_id) => {
 }
 
 const getAllReservations = async () => {
-    await pool.query(`
-        UPDATE reservations 
-        SET status = 'confirmed' 
-        WHERE fecha < CURRENT_DATE AND status = 'pending'
-    `)
-
     const query = `
         SELECT r.*, u.user_name, u.email, a.area_name
         FROM reservations r

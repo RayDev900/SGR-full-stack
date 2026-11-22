@@ -1,15 +1,37 @@
-import './areasCard.css';
+// Ubicación: src/components/AreasCard.jsx
+// Los estilos de .area-card están en areas.css (se cargan desde Areas.jsx)
 
-function AreasCard({ area }) {
+function AreasCard({ area, index = 0, onDetails }) {
+    const handleBook = () => {
+        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })
+    }
+
     return (
-        <div className="area-card">
-            <img src={area.image} alt={area.name} className="area-image" />
-            <h3 className="area-name">{area.name}</h3>
-            <p className="area-description">{area.description}</p>
-            <button className="btn btn-outline">More details</button>
-            <button className="btn btn-primary"><a href="#booking">Book now</a></button>
-        </div>
-    );
+        <article className="area-card" style={{ '--i': index }}>
+            <div className="area-media">
+                <img src={area.image} alt={area.name} loading="lazy" />
+            </div>
+            <div className="area-shade" aria-hidden="true" />
+
+            <div className="area-body">
+                <h3>{area.name}</h3>
+
+                <div className="area-reveal">
+                    <div className="area-reveal-inner">
+                        <p>{area.description}</p>
+                        <div className="area-actions">
+                            <button className="area-book" onClick={handleBook}>
+                                <span>Book now</span>
+                            </button>
+                            <button className="area-details" onClick={() => onDetails?.(area)}>
+                                More details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    )
 }
 
-export default AreasCard;
+export default AreasCard

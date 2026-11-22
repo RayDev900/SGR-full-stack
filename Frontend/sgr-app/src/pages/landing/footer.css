@@ -1,102 +1,219 @@
+/* Nota: este archivo no incluye el reset global `*{...}`; déjalo solo en index.css */
+
 .portfolio-footer {
-    background-color: var(--primary-color);
-    padding: 50px 20px 0 20px;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --gold-line: rgba(229, 201, 139, 0.3);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    padding: 64px 5% 44px;
+    background: var(--secondary-color);
+    color: var(--primary-text-color);
     font-family: var(--font-family);
-    border-top: 4px solid rgba(231, 177, 59, 0.1);
+}
+
+/* Barra superior: se dibuja de lado a lado y se desvanece en los extremos */
+.footer-gradient-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-button-color) 50%, transparent);
+    transform: scaleX(0);
+    transition: transform 1.8s var(--ease-out);
+}
+
+.is-visible .footer-gradient-bar {
+    transform: scaleX(1);
 }
 
 .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: flex-end;
-    padding-bottom: 40px;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ---------- Marca ---------- */
+.footer-brand-section,
+.footer-links-section {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.footer-brand-section { transition-delay: 0.2s; }
+.footer-links-section { transition-delay: 0.35s; }
+
+.is-visible .footer-brand-section,
+.is-visible .footer-links-section {
+    opacity: 1;
+    transform: none;
 }
 
 .brand-logo {
-    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 22px;
 }
 
 .brand-logo .by {
-    color: var(--primary-text-color);
-    opacity: 0.6;
-    font-weight: 300;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--primary-button-color);
 }
 
 .brand-logo .name {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
     color: var(--primary-text-color);
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: 1px;
 }
 
+/* ---------- Tecnologías ---------- */
 .made-with {
     display: flex;
     align-items: center;
-    gap: 15px;
-    color: var(--primary-text-color);
-    font-size: 14px;
+    gap: 18px;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
 }
 
 .tech-icons-wrapper {
     display: flex;
-    gap: 15px;
-    font-size: 22px;
+    align-items: center;
+    gap: 16px;
 }
 
+/* Apagados por defecto; recuperan su color de marca al pasar el cursor */
 .tech-icon {
-    transition: transform 0.3s ease;
-    cursor: help;
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.45);
+    cursor: default;
+    transition: color 0.35s var(--ease-out), transform 0.35s var(--ease-out);
 }
 
 .tech-icon:hover {
-    transform: scale(1.2);
+    transform: translateY(-3px);
 }
 
-.react { color: #61DAFB; }
-.express { color: #ffffff; }
-.postgres { color: #336791; }
+.tech-icon.react:hover    { color: #61dafb; }
+.tech-icon.express:hover  { color: #ffffff; }
+.tech-icon.postgres:hover { color: #5b9bd5; }
+
+/* ---------- Enlaces ---------- */
+.footer-links-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 22px;
+}
 
 .social-grid {
     display: flex;
-    gap: 25px;
-    justify-content: flex-end;
-    margin-bottom: 15px;
+    gap: 12px;
 }
 
 .social-item {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
     color: var(--primary-button-color);
-    font-size: 24px;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition:
+        background-color 0.35s var(--ease-out),
+        border-color 0.35s var(--ease-out),
+        color 0.35s var(--ease-out),
+        transform 0.35s var(--ease-out);
 }
 
-.social-item:hover {
+.social-item:hover,
+.social-item:focus-visible {
+    background: var(--primary-button-color);
+    border-color: var(--primary-button-color);
+    color: var(--primary-color);
+    transform: translateY(-4px);
+}
+
+.social-item:focus-visible {
+    outline: 2px solid var(--primary-button-color);
+    outline-offset: 4px;
+}
+
+/* Tooltip con el nombre: los iconos solos (CV, correo) no son evidentes */
+.social-item::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    padding: 5px 10px;
+    border: 1px solid var(--gold-line);
+    border-radius: 2px;
+    background: var(--card-color);
     color: var(--primary-text-color);
-    transform: translateY(-5px);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.social-item:hover::after,
+.social-item:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .copy-text {
-    color: var(--primary-text-color);
-    opacity: 0.4;
-    font-size: 12px;
-    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.55);
 }
 
-.footer-gradient-bar {
-    height: 3px;
-    width: 100%;
-    background: linear-gradient(90deg, transparent, var(--primary-button-color), transparent);
-    opacity: 0.5;
-}
-
+/* ---------- Responsive ---------- */
 @media (max-width: 768px) {
+    .portfolio-footer { padding: 52px 6% 36px; }
+
     .footer-container {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 40px;
+        align-items: flex-start;
+        gap: 36px;
     }
-    .social-grid { justify-content: center; }
-    .copy-text { text-align: center; }
+
+    .footer-links-section {
+        align-items: flex-start;
+    }
+
+    .made-with {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Sin movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-footer *,
+    .portfolio-footer *::before,
+    .portfolio-footer *::after {
+        transition: none !important;
+    }
+
+    .footer-gradient-bar { transform: scaleX(1); }
+    .footer-brand-section, .footer-links-section { opacity: 1; transform: none; }
 }

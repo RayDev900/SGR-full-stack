@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom'
-import { isAdmin, isEmployee, getRol } from '../utils/auth'
+import { isAdmin, getRol } from '../utils/auth'
 
 export const PrivateRoute = ({ children }) => {
     const token = localStorage.getItem('token')
