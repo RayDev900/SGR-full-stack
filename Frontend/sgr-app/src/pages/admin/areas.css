@@ -98,6 +98,7 @@
 }
 
 /* Un área inactiva se atenúa, pero sus controles siguen visibles */
+.dim { color: rgba(255, 255, 255, 0.72); }
 .is-inactive .dim { opacity: 0.5; }
 
 /* ---------- Panel de mesas ---------- */

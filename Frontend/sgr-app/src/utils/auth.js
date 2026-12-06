@@ -1,43 +1,33 @@
+// Decodifica el payload del JWT (base64url -> base64, con padding).
 const decodeToken = (token) => {
     try {
         const base64 = token.split('.')[1]
-        return JSON.parse(atob(base64))
+            .replace(/-/g, '+')
+            .replace(/_/g, '/')
+        const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
+        return JSON.parse(atob(padded))
     } catch {
         return null
     }
 }
 
-export const isAdmin = () => {
-    const token = localStorage.getItem('token')
-    if (!token) return false
-    const decoded = decodeToken(token)
-    return decoded?.id_rol === 1
-}
-
-export const isEmployee = () => {
-    const token = localStorage.getItem('token')
-    if (!token) return false
-    const decoded = decodeToken(token)
-    return decoded?.id_rol === 2
-}
-
-export const getRol = () => {
+const readToken = () => {
     const token = localStorage.getItem('token')
     if (!token) return null
     const decoded = decodeToken(token)
-    return decoded?.id_rol
+    // Un token sin exp o expirado no cuenta como sesion valida.
+    if (!decoded?.exp || decoded.exp * 1000 <= Date.now()) return null
+    return decoded
 }
 
-export const getUserId = () => {
-    const token = localStorage.getItem('token')
-    if (!token) return null
-    const decoded = decodeToken(token)
-    return decoded?.id
-}
+export const isTokenValid = () => Boolean(readToken())
 
-export const getUserName = () => {
-    const token = localStorage.getItem('token')
-    if (!token) return null
-    const decoded = decodeToken(token)
-    return decoded?.user_name || null
-}
+export const isAdmin = () => readToken()?.id_rol === 1
+
+export const isEmployee = () => readToken()?.id_rol === 2
+
+export const getRol = () => readToken()?.id_rol ?? null
+
+export const getUserId = () => readToken()?.id ?? null
+
+export const getUserName = () => readToken()?.user_name ?? null

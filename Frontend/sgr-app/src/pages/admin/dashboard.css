@@ -527,6 +527,88 @@
 
 .skeleton-stat  { min-height: 148px; }
 .skeleton-panel { min-height: 320px; }
+.skeleton-row   { min-height: 54px; margin-bottom: 12px; border: none; }
+.skeleton-row:last-child { margin-bottom: 0; }
+
+/* Controles compartidos por Reservations, Users y Employee */
+.res-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 280px;
+    max-width: 380px;
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid var(--gold-line);
+    border-radius: 2px;
+    background: var(--primary-color);
+    transition: border-color 0.35s var(--ease-out);
+}
+.res-search:hover { border-color: rgba(229, 201, 139, 0.45); }
+.res-search:focus-within { border-color: var(--primary-button-color); }
+.res-search svg { flex-shrink: 0; font-size: 1.2rem; color: var(--primary-button-color); }
+.res-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--primary-text-color);
+    font-family: inherit;
+    font-size: 0.92rem;
+}
+.res-search input::placeholder { color: rgba(255, 255, 255, 0.35); }
+
+.res-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.res-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--gold-line);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+.res-chip small { font-size: 0.75rem; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.res-chip:hover { border-color: var(--primary-button-color); }
+.res-chip.active {
+    border-color: var(--primary-button-color);
+    background: var(--primary-button-color);
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.cell-action { text-align: right; }
+.view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 18px;
+    border: 1px solid var(--gold-line);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--primary-button-color);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+.view-btn:hover {
+    border-color: var(--primary-button-color);
+    background: var(--primary-button-color);
+    color: var(--primary-color);
+}
+.view-btn svg { font-size: 1rem; }
+.view-btn:focus-visible {
+    outline: 2px solid var(--primary-button-color);
+    outline-offset: 3px;
+}
 
 @keyframes shimmer {
     from { background-position: 200% 0; }

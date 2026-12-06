@@ -87,39 +87,37 @@ const getOccupiedSlots = async (area_id, fecha) => {
     return rows;
 }
 
-const getAvailableSlots = async (area_id, fecha) => {
-    const query = `
-        SELECT r.hora_inicio, r.hora_fin, 
-                SUM(r.cantidad_personas) as personas_ocupadas,
-                a.capacidad
-        FROM reservations r
-        JOIN areas a ON a.id = r.area_id
-        WHERE r.area_id = $1 
-        AND r.fecha = $2 
-        AND r.status != 'cancelled'
-        GROUP BY r.hora_inicio, r.hora_fin, a.capacidad
-    `;
-    const { rows: occupied } = await pool.query(query, [area_id, fecha]);
-    const allSlots = [];
+const getAvailableSlots = async (area_id, fecha, cantidad_personas = 1) => {
+    // Mismo criterio que findAvailableMesa: una mesa suelta con capacidad suficiente.
+    // Antes se sumaban personas por área, lo que podia marcar horarios como libres
+    // aunque no hubiera ninguna mesa individual disponible.
+    const { rows: mesas } = await pool.query(
+        `SELECT id FROM mesas
+         WHERE area_id = $1 AND mesa_capacidad >= $2
+           AND disponible = true AND activo = true`,
+        [area_id, cantidad_personas]
+    );
+    const { rows: occupied } = await pool.query(
+        `SELECT mesa_id, hora_inicio, hora_fin FROM reservations
+         WHERE area_id = $1 AND fecha = $2 AND status != 'cancelled'`,
+        [area_id, fecha]
+    )
+
+    const toHHMM = (value) => String(value).slice(0, 5)
+    const slots = []
     for (let hour = 0; hour < 23; hour++) {
-        const start = `${String(hour).padStart(2, '0')}:00`;
-        const end = `${String(hour + 1).padStart(2, '0')}:00`;
-        allSlots.push({ hora_inicio: start, hora_fin: end });
+        const start = `${String(hour).padStart(2, '0')}:00`
+        const end = `${String(hour + 1).padStart(2, '0')}:00`
+        const libre = mesas.some((mesa) =>
+            !occupied.some((r) =>
+                r.mesa_id === mesa.id &&
+                toHHMM(r.hora_inicio) < end &&
+                toHHMM(r.hora_fin) > start
+            )
+        )
+        slots.push({ hora_inicio: start, hora_fin: end, disponible: libre })
     }
-    const slots = allSlots.map(slot => {
-        const match = occupied.find(occ => 
-            occ.hora_inicio <= slot.hora_inicio && 
-            occ.hora_fin >= slot.hora_fin
-        );
-
-        return {
-            hora_inicio: slot.hora_inicio,
-            hora_fin: slot.hora_fin,
-            disponible: !match || match.personas_ocupadas < match.capacidad
-        };
-    });
-
-    return slots;
+    return slots
 }
 
 const getMyReservations = async (user_id) => {

@@ -51,7 +51,7 @@ const Reservation = () => {
 
         if (state.disponible) return
 
-        getAvailableSlots(state.area_id, state.fecha)
+        getAvailableSlots(state.area_id, state.fecha, state.cantidad_personas)
             .then((res) => res.json())
             .then((data) => setSlots(data.slots || []))
             .catch((err) => {

@@ -1,14 +1,39 @@
 import reservationsModel from './reservations.model.js';
 
+const MIN_DURATION_MINUTES = 60
+
+const todayISO = () => {
+    const d = new Date()
+    const pad = (n) => String(n).padStart(2, '0')
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+const toMinutes = (time) => {
+    const [hours, minutes] = String(time).split(':').map(Number)
+    return hours * 60 + minutes
+}
+
+// Devuelve un mensaje de error o null cuando el rango es valido.
+const validateWindow = (fecha, hora_inicio, hora_fin) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha < todayISO()) {
+        return 'The date must be today or later'
+    }
+    const duration = toMinutes(hora_fin) - toMinutes(hora_inicio)
+    if (!Number.isFinite(duration) || duration < MIN_DURATION_MINUTES) {
+        return 'Minimum reservation duration is 1 hour'
+    }
+    if (duration > 24 * 60) return 'The duration must be less than 24 hours'
+    return null
+}
+
 const checkAvailability = async (req, res) => {
     try{
         const { area_id, fecha, cantidad_personas ,hora_inicio, hora_fin } = req.body;
         if(!area_id || !fecha || !cantidad_personas || !hora_inicio || !hora_fin){
             return res.status(400).json({ message: 'Missing required data' });
         }
-        if(hora_fin <= hora_inicio){
-            return res.status(400).json({ message: 'the end time must be after the start time' });
-        }
+        const windowError = validateWindow(fecha, hora_inicio, hora_fin)
+        if (windowError) return res.status(400).json({ message: windowError })
 
         const available = await reservationsModel.checkAvailability(area_id, fecha, cantidad_personas, hora_inicio, hora_fin);
         if(!available){
@@ -29,6 +54,8 @@ const createReservation = async (req, res) => {
         if(!area_id || !nombre_cliente || !contacto_cliente || !fecha || !hora_inicio || !hora_fin || !cantidad_personas){
             return res.status(400).json({ message: 'Missing required data' });
         }
+        const windowError = validateWindow(fecha, hora_inicio, hora_fin)
+        if (windowError) return res.status(400).json({ message: windowError })
 
         const reservation = await reservationsModel.createReservation({
             user_id: req.user.id,
@@ -48,6 +75,9 @@ const createReservation = async (req, res) => {
     }
     catch(error){
         console.error(error);
+        if (error.message === 'No available mesas for the selected criteria') {
+            return res.status(409).json({ message: 'No table available for that time and area' })
+        }
         return res.status(500).json({ message: 'Error creating reservation' });
     }
 }
@@ -70,12 +100,13 @@ const getOccupiedSlots = async (req, res) => {
 
 const getAvailableSlots = async (req, res) => {
     try {
-        const { area_id, fecha } = req.query
+        const { area_id, fecha, cantidad_personas } = req.query
         if (!area_id || !fecha) {
             return res.status(400).json({ message: 'Missing area_id or fecha' })
         }
 
-        const slots = await reservationsModel.getAvailableSlots(area_id, fecha)
+        const people = Math.max(1, Number(cantidad_personas) || 1)
+        const slots = await reservationsModel.getAvailableSlots(area_id, fecha, people)
         res.status(200).json({ slots })
     } catch (error) {
         console.error(error)

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import './welcomeModal.css'
 
+const SEEN_KEY = 'sgr_welcome_seen'
+
 const steps = [
     {
         icon: '🍽️',
@@ -36,7 +38,12 @@ const steps = [
 
 const WelcomeModal = () => {
     const [step, setStep] = useState(0)
-    const [visible, setVisible] = useState(true)
+    const [visible, setVisible] = useState(() => localStorage.getItem(SEEN_KEY) !== '1')
+
+    const close = () => {
+        localStorage.setItem(SEEN_KEY, '1')
+        setVisible(false)
+    }
 
     if (!visible) return null
 
@@ -45,7 +52,7 @@ const WelcomeModal = () => {
     return (
         <div className="welcome-overlay">
             <div className="welcome-modal">
-                <button className="welcome-close" onClick={() => setVisible(false)}>✕</button>
+                <button className="welcome-close" onClick={close} aria-label="Close welcome">✕</button>
 
                 <div className="welcome-icon">{steps[step].icon}</div>
                 <h2 className="welcome-title">{steps[step].title}</h2>
@@ -61,7 +68,7 @@ const WelcomeModal = () => {
                     {step > 0 && (
                         <button className="btn-back" onClick={() => setStep(step - 1)}>Back</button>
                     )}
-                    <button className="btn-confirm" onClick={() => isLast ? setVisible(false) : setStep(step + 1)}>
+                    <button className="btn-confirm" onClick={() => isLast ? close() : setStep(step + 1)}>
                         {isLast ? "Let's go!" : 'Next'}
                     </button>
                 </div>

@@ -12,9 +12,8 @@ import { Modal, Drawer, ConfirmDialog, Switch, Toast, useToast } from '../../com
 import { getAllAreas, createArea, updateArea, toggleArea, deleteArea } from '../../api/areasApi'
 import { getTablesByArea, createTable, updateTable, toggleTable, deleteTable } from '../../api/tablesApi'
 import './dashboard.css'
-import './admin-areas.css'
 
-const EMPTY_AREA = { area_name: '', area_descripcion: '', capacidad: '' }
+const EMPTY_AREA = { area_name: '', area_descripcion: '', capacidad: '', image_url: '' }
 const EMPTY_TABLE = { codigo_mesa: '', mesa_capacidad: '' }
 const NETWORK_ERROR = 'We could not reach the server. Please try again.'
 
@@ -89,6 +88,7 @@ const Areas = () => {
             area_name: area.area_name,
             area_descripcion: area.area_descripcion || '',
             capacidad: area.capacidad,
+            image_url: area.image_url || '',
         })
         setFormError('')
         setAreaModal({ open: true, editing: area })
@@ -525,6 +525,18 @@ const Areas = () => {
                                 value={formData.capacidad}
                                 onChange={handleChange}
                                 required
+                            />
+                        </div>
+
+                        <div className="adm-field">
+                            <label htmlFor="area-image">Image URL (optional)</label>
+                            <input
+                                id="area-image"
+                                type="url"
+                                name="image_url"
+                                placeholder="https://..."
+                                value={formData.image_url}
+                                onChange={handleChange}
                             />
                         </div>
 

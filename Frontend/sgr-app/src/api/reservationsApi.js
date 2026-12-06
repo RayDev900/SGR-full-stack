@@ -36,10 +36,13 @@ export const updateReservationStatus = (id, status) =>
         body: JSON.stringify({ status })
     });
 
-export const getAvailableSlots = (area_id, fecha) =>
-    fetch(`${BASE_URL}/available-slots?area_id=${area_id}&fecha=${fecha}`, {
+export const getAvailableSlots = (area_id, fecha, cantidad_personas) => {
+    const params = new URLSearchParams({ area_id, fecha })
+    if (cantidad_personas) params.set('cantidad_personas', cantidad_personas)
+    return fetch(`${BASE_URL}/available-slots?${params}`, {
         headers: { 'Authorization': `Bearer ${getToken()}` }
-    });
+    })
+}
 
 export const getMyReservations = () =>
     fetch(`${BASE_URL}/my-reservations`, {

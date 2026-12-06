@@ -1,15 +1,13 @@
 import { useEffect, useRef } from 'react'
-import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa'
-import { HiOutlineMail, HiOutlineDocumentText } from 'react-icons/hi'
+import { FaGithub, FaCodeBranch } from 'react-icons/fa'
+import { HiOutlineExternalLink } from 'react-icons/hi'
 import { SiReact, SiExpress, SiPostgresql } from 'react-icons/si'
 import './footer.css'
 
 const SOCIAL_LINKS = [
-    { label: 'GitHub', href: 'https://github.com/tu-usuario', icon: FaGithub, external: true },
-    { label: 'Resume', href: '/cv.pdf', icon: HiOutlineDocumentText, external: true },
-    { label: 'Email', href: 'mailto:tu@email.com', icon: HiOutlineMail },
-    { label: 'Instagram', href: 'https://instagram.com/tu-usuario', icon: FaInstagram, external: true },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/tu-usuario', icon: FaLinkedin, external: true },
+    { label: 'GitHub', href: 'https://github.com/RayDev900', icon: FaGithub, external: true },
+    { label: 'Repository', href: 'https://github.com/RayDev900/SGR-full-stack', icon: FaCodeBranch, external: true },
+    { label: 'Live demo', href: 'https://sgr-full-stack.vercel.app', icon: HiOutlineExternalLink, external: true },
 ]
 
 const Footer = () => {
