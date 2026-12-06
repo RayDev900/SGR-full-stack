@@ -83,9 +83,15 @@ const server = app.listen(PORT, () => {
 
 const shutdown = async (signal) => {
     console.log(`${signal} recibido, cerrando servidor...`)
+    const forceExit = setTimeout(() => process.exit(1), 10_000)
+    forceExit.unref()
     server.close(async () => {
-        await pool.end()
-        process.exit(0)
+        try {
+            await pool.end()
+        } finally {
+            clearTimeout(forceExit)
+            process.exit(0)
+        }
     })
 }
 

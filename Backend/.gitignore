@@ -2,8 +2,17 @@
 node_modules/
 npm-debug.log*
 
-# Env
+# Env (siempre ignorar .env; .env.example SÍ se versiona)
 .env
+.env.*
+!.env.example
+
+# Volcados / backups de base de datos (las migraciones del repo sí se versionan)
+*.dump
+*.backup
+*_dump.sql
+*_schema.sql
+schema_*.sql
 
 # Logs
 logs

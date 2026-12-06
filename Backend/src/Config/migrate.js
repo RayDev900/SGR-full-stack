@@ -6,11 +6,13 @@ import pool from './db.js'
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'migrations')
 const files = (await fs.readdir(dir)).filter((f) => f.endsWith('.sql')).sort()
 
-for (const file of files) {
-    const sql = await fs.readFile(path.join(dir, file), 'utf8')
-    await pool.query(sql)
-    console.log(`✓ ${file}`)
+try {
+    for (const file of files) {
+        const sql = await fs.readFile(path.join(dir, file), 'utf8')
+        await pool.query(sql)
+        console.log(`✓ ${file}`)
+    }
+    console.log('Migraciones aplicadas')
+} finally {
+    await pool.end()
 }
-
-await pool.end()
-console.log('Migraciones aplicadas')

@@ -7,6 +7,7 @@
     "start": "node app.js",
     "dev": "node --watch app.js",
     "migrate": "node src/Config/migrate.js",
+    "seed": "node src/Config/seed.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
