@@ -13,7 +13,13 @@ import { checkAvailability } from '../../api/reservationsApi'
 import plate1 from '../../assets/plate1.png'
 import plate2 from '../../assets/plate2.png'
 import './auth.css'
-import ModalAccess from './ModalAccess'
+
+// Cuentas demo del seed (Backend/src/Config/seed.js).
+const DEMO_ACCOUNTS = [
+    { label: 'Admin', user_name: 'admin', password: 'Admin12345' },
+    { label: 'Employee', user_name: 'employer1', password: 'Employee123' },
+    { label: 'User', user_name: 'demo_user', password: 'User12345' },
+]
 
 // Decodifica el payload del JWT (base64url)
 const decodeToken = (token) => {
@@ -44,6 +50,12 @@ function Auth() {
     const switchMode = (login) => {
         setIsLogin(login)
         setError('')
+    }
+
+    const fillDemo = ({ user_name, password }) => {
+        setIsLogin(true)
+        setError('')
+        setFormData((prev) => ({ ...prev, user_name, password }))
     }
 
     const handleSubmit = async (e) => {
@@ -96,8 +108,6 @@ function Auth() {
 
     return (
         <>
-            <ModalAccess />
-
             <div className="auth-screen">
                 <div className="auth-wrapper">
                     <img src={plate1} alt="" aria-hidden="true" className="decor-img steak" />
@@ -231,6 +241,26 @@ function Auth() {
                                 </span>
                             </button>
                         </form>
+
+                        {/* Acceso demo: visible pero no bloqueante */}
+                        <details className="demo-access">
+                            <summary>Demo accounts (click to fill)</summary>
+                            <p className="demo-access-hint">
+                                Portfolio preview: choose a role to sign in instantly.
+                            </p>
+                            <div className="demo-access-buttons">
+                                {DEMO_ACCOUNTS.map((account) => (
+                                    <button
+                                        key={account.label}
+                                        type="button"
+                                        className="demo-access-btn"
+                                        onClick={() => fillDemo(account)}
+                                    >
+                                        {account.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </details>
                     </div>
                 </div>
             </div>
