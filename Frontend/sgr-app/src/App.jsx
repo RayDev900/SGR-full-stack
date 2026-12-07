@@ -9,30 +9,33 @@ import AdminReservations from './pages/admin/Reservations'
 import Areas from './pages/admin/Areas'
 import Users from './pages/admin/Users'
 import EmployeeDashboard from './pages/employee/EmployeeDashboard'
+import ServerWakeBanner from './components/ServerWakeBanner.jsx'
 import './index.css'
 
 function App() {
   return (
-    <Routes>
-      {/* Públicas */}
-      <Route path="/"     element={<Landing />} />
-      <Route path="/auth" element={<Auth />}    />
+    <>
+      <ServerWakeBanner />
+      <Routes>
+        {/* Públicas */}
+        <Route path="/"     element={<Landing />} />
+        <Route path="/auth" element={<Auth />}    />
 
-      {/* Usuario logueado */}
-      <Route path="/reservation" element={<PrivateRoute><Reservation /></PrivateRoute>} />
-      <Route path="/profile"     element={<PrivateRoute><Profile /></PrivateRoute>}     />
+        {/* Usuario logueado */}
+        <Route path="/reservation" element={<PrivateRoute><Reservation /></PrivateRoute>} />
+        <Route path="/profile"     element={<PrivateRoute><Profile /></PrivateRoute>}     />
 
-      <Route path="/employee" element={<EmployeeRoute><EmployeeDashboard /></EmployeeRoute>} />
-      {/* Admin o Employee */}
-      <Route path="/admin/reservations" element={<StaffRoute><AdminReservations /></StaffRoute>} />
+        <Route path="/employee" element={<EmployeeRoute><EmployeeDashboard /></EmployeeRoute>} />
+        {/* Admin o Employee */}
+        <Route path="/admin/reservations" element={<StaffRoute><AdminReservations /></StaffRoute>} />
 
-      {/* Solo Admin */}
-      <Route path="/admin"       element={<AdminRoute><Dashboard /></AdminRoute>}       />
-      <Route path="/admin/areas" element={<AdminRoute><Areas /></AdminRoute>}           />
-      <Route path="/admin/users" element={<AdminRoute><Users /></AdminRoute>}           />
-    </Routes>
+        {/* Solo Admin */}
+        <Route path="/admin"       element={<AdminRoute><Dashboard /></AdminRoute>}       />
+        <Route path="/admin/areas" element={<AdminRoute><Areas /></AdminRoute>}           />
+        <Route path="/admin/users" element={<AdminRoute><Users /></AdminRoute>}           />
+      </Routes>
+    </>
   )
 }
-
 
 export default App
