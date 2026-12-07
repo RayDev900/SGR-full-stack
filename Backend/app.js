@@ -37,6 +37,12 @@ const authLimiter = rateLimit({
 const isLocalOrigin = (origin) =>
     /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
 
+const isDevelopment = process.env.NODE_ENV !== 'production'
+
+// Orígenes permitidos en producción (dominio exacto del frontend en Vercel).
+// No usamos wildcard *.vercel.app por seguridad: solo el dominio del proyecto.
+const productionOrigins = ['https://sgr-full-stack.vercel.app']
+
 const extraOrigins = (process.env.CORS_ORIGINS || '')
     .split(',')
     .map((o) => o.trim())
@@ -44,9 +50,20 @@ const extraOrigins = (process.env.CORS_ORIGINS || '')
 
 const corsOptions = {
     origin: (origin, callback) => {
-        // En producción solo se permiten orígenes explícitos de CORS_ORIGINS.
-        // localhost y 127.0.0.1 solo en desarrollo.
-        if (!origin || isLocalOrigin(origin) || extraOrigins.includes(origin)) {
+        // Peticiones sin Origin (server-to-server, health checks) se permiten.
+        if (!origin) {
+            return callback(null, true)
+        }
+        // localhost solo en desarrollo.
+        if (isDevelopment && isLocalOrigin(origin)) {
+            return callback(null, true)
+        }
+        // Orígenes explícitos de CORS_ORIGINS (variable de entorno en Render).
+        if (extraOrigins.includes(origin)) {
+            return callback(null, true)
+        }
+        // Dominio de producción del frontend (Vercel).
+        if (productionOrigins.includes(origin)) {
             return callback(null, true)
         }
         return callback(new Error('Bloqueado por CORS'))
