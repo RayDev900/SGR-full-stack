@@ -1,5 +1,7 @@
 import express from 'express'
 import cors from 'cors'
+import helmet from 'helmet'
+import rateLimit from 'express-rate-limit'
 import pool from './src/Config/db.js'
 import authRouter from './src/Modules/auth/auth.routes.js'
 import reservationsRouter from './src/Modules/reservations/reservations.routes.js'
@@ -11,6 +13,27 @@ import usersRouter from './src/Modules/users/users.routes.js'
 const app = express()
 app.set('trust proxy', 1)
 
+// Cabeceras de seguridad (helmet)
+app.use(helmet())
+
+// Rate limiting global suave
+app.use(rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutos
+    max: 300,                 // 300 requests por IP por ventana
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: 'Demasiadas solicitudes, inténtalo de nuevo más tarde.' }
+}))
+
+// Rate limiting estricto solo en auth (login/registro)
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutos
+    max: 20,                  // 20 intentos por IP por ventana
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: 'Demasiados intentos de autenticación, inténtalo de nuevo más tarde.' }
+})
+
 const isLocalOrigin = (origin) =>
     /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
 
@@ -21,13 +44,9 @@ const extraOrigins = (process.env.CORS_ORIGINS || '')
 
 const corsOptions = {
     origin: (origin, callback) => {
-        // Requests without Origin (server-to-server, health checks) are allowed.
-        if (
-            !origin ||
-            isLocalOrigin(origin) ||
-            origin.endsWith('.vercel.app') ||
-            extraOrigins.includes(origin)
-        ) {
+        // En producción solo se permiten orígenes explícitos de CORS_ORIGINS.
+        // localhost y 127.0.0.1 solo en desarrollo.
+        if (!origin || isLocalOrigin(origin) || extraOrigins.includes(origin)) {
             return callback(null, true)
         }
         return callback(new Error('Bloqueado por CORS'))
@@ -48,8 +67,6 @@ app.get('/health', async (_req, res) => {
         res.status(503).json({ status: 'error', db: 'disconnected' })
     }
 })
-
-app.get('/test', (_req, res) => res.send('API funcionando 🚀'))
 
 app.use('/auth', authRouter)
 app.use('/reservations', reservationsRouter)

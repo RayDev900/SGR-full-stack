@@ -20,7 +20,7 @@ if (!connectionString) {
 // Neon exige TLS. localhost/127.0.0.1 no lo usa. Forzamos el objeto ssl también
 // cuando la URL trae ?sslmode=require, para que ambos casos se comporten igual.
 const isLocal = /localhost|127\.0\.0\.1|\[::1\]/.test(connectionString || '')
-const ssl = connectionString && !isLocal ? { rejectUnauthorized: false } : undefined
+const ssl = connectionString && !isLocal ? { rejectUnauthorized: true } : undefined
 
 // Un único Pool compartido por toda la app: no se crea uno por petición.
 const pool = new Pool({

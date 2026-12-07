@@ -3,7 +3,7 @@ import bcrypt from 'bcrypt'
 
 const getAllUsers = async () => {
     const query = `
-        SELECT u.*, r.rol_name 
+        SELECT u.id, u.user_name, u.email, u.rol_id, u.activo, u.foto_url, u.created_at, r.rol_name
         FROM users u
         JOIN roles r ON u.rol_id = r.id
         ORDER BY u.created_at DESC
@@ -14,7 +14,7 @@ const getAllUsers = async () => {
 
 const getUserById = async (id) => {
     const query = `
-        SELECT u.*, r.rol_name 
+        SELECT u.id, u.user_name, u.email, u.rol_id, u.activo, u.foto_url, u.created_at, r.rol_name
         FROM users u
         JOIN roles r ON u.rol_id = r.id
         WHERE u.id = $1
@@ -24,13 +24,13 @@ const getUserById = async (id) => {
 }
 
 const toggleUserStatus = async (id) => {
-    const query = `UPDATE users SET activo = NOT activo WHERE id = $1 RETURNING *`
+    const query = `UPDATE users SET activo = NOT activo WHERE id = $1 RETURNING id, user_name, email, rol_id, activo, foto_url, created_at`
     const { rows } = await pool.query(query, [id])
     return rows[0]
 }
 
 const updateUserRole = async (id, rol_id) => {
-    const query = `UPDATE users SET rol_id = $1 WHERE id = $2 RETURNING *`
+    const query = `UPDATE users SET rol_id = $1 WHERE id = $2 RETURNING id, user_name, email, rol_id, activo, foto_url, created_at`
     const { rows } = await pool.query(query, [rol_id, id])
     return rows[0]
 }
@@ -59,7 +59,7 @@ const createUser = async (data) => {
     const query = `
         INSERT INTO users (user_name, email, password, rol_id, activo)
         VALUES ($1, $2, $3, $4, true)
-        RETURNING *
+        RETURNING id, user_name, email, rol_id, activo, foto_url, created_at
     `
     const { rows } = await pool.query(query, [user_name, email, hashedPassword, rol_id])
     return rows[0]
